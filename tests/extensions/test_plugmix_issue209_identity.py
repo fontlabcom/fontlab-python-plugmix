@@ -30,7 +30,13 @@ def square(x0, y0, x1, y1, closed=True):
 
 
 def ident(**kw):
-    base = {"name": "a", "unicodes": (0x61,), "mark": 1, "mark_rgb": RED, "exported": True}
+    base = {
+        "name": "a",
+        "unicodes": (0x61,),
+        "mark": 1,
+        "mark_rgb": RED,
+        "exported": True,
+    }
     return Identity(**{**base, **kw})
 
 

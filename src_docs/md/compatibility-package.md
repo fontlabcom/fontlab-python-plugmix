@@ -4,7 +4,6 @@ this_file: src_docs/md/compatibility-package.md
 
 # Compatibility package
 
-
 `src/fontlab_plugmix/` remains a separate installable package with 19 reporters,
 an undoable Filter, a dockable Palette, a native Tool and a General menu command.
 Its code, tests, dependencies and legal attribution are retained.
@@ -32,28 +31,27 @@ start hidden. Saved preferences retain `enabled`, `enabled_filters`,
 
 ### Compatibility reporters
 
-| Reporter | Overlay |
-| --- | --- |
-| Duplicate Anchor Rings | Red/yellow rings for every unordered anchor pair less than one font unit apart; three coincident anchors produce three ring pairs. |
-| Node Indexes | Full contour index beside every on- and off-curve node. |
-| Selected Node Coordinates | Coordinates beside selected nodes. |
-| Two Point Distance | A segment, length and angle for exactly two selected nodes. |
-| Off-curve Handles Outside Bounds | Off-curve handles beyond the on-curve bounding rectangle. This uses bounds, unlike mekkablue's ShowNodesOutsidePaths path-containment test. |
-| Center Lines | Advance/2, x-height/2 and cap-height/2 lines. |
-| Vertical Metrics | Labelled ascender, descender, x-height, cap-height and baseline lines. |
-| Angled Handles | Rings on off-curve handles outside horizontal, vertical and italic axes. |
-| Crosshair | Thin, far-reaching guides through selected nodes; no mouse tracking. |
-| Tops and Bottoms | Rings and y labels at tied highest and lowest on-curve positions. |
-| Segment Length | Straight and flattened curve lengths where both on-curve ends are selected, or all when nothing is selected; runs of more than two off-curves are skipped. |
-| Glyph Focus | Translucent shade outside the advance box between descender and ascender. |
-| Emphasise Selected Handles | Accent lines and rings for handles next to selected nodes; native handles remain visible. |
-| Anchor Cloud | Names and positions of the current glyph's anchors. |
-| RSB Line | Advance boundary plus RSB and LSB labels from the native ink box. |
-| Unitizer | Vertical grid behind the glyph at UPM / 18 increments; units per em is a class attribute. |
-| Nodes Close to Zones | Rings on on-curves near selected-master zone edges or metric heights. |
-| Imprecise Italic Angle | Straight segments within 2° of the master slant but not exactly on it. |
-| Smooth Node Angles | Handle-angle mismatch and handle-length ratio at smooth nodes. |
-
+| Reporter                         | Overlay                                                                                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Duplicate Anchor Rings           | Red/yellow rings for every unordered anchor pair less than one font unit apart; three coincident anchors produce three ring pairs.                         |
+| Node Indexes                     | Full contour index beside every on- and off-curve node.                                                                                                    |
+| Selected Node Coordinates        | Coordinates beside selected nodes.                                                                                                                         |
+| Two Point Distance               | A segment, length and angle for exactly two selected nodes.                                                                                                |
+| Off-curve Handles Outside Bounds | Off-curve handles beyond the on-curve bounding rectangle. This uses bounds, unlike mekkablue's ShowNodesOutsidePaths path-containment test.                |
+| Center Lines                     | Advance/2, x-height/2 and cap-height/2 lines.                                                                                                              |
+| Vertical Metrics                 | Labelled ascender, descender, x-height, cap-height and baseline lines.                                                                                     |
+| Angled Handles                   | Rings on off-curve handles outside horizontal, vertical and italic axes.                                                                                   |
+| Crosshair                        | Thin, far-reaching guides through selected nodes; no mouse tracking.                                                                                       |
+| Tops and Bottoms                 | Rings and y labels at tied highest and lowest on-curve positions.                                                                                          |
+| Segment Length                   | Straight and flattened curve lengths where both on-curve ends are selected, or all when nothing is selected; runs of more than two off-curves are skipped. |
+| Glyph Focus                      | Translucent shade outside the advance box between descender and ascender.                                                                                  |
+| Emphasise Selected Handles       | Accent lines and rings for handles next to selected nodes; native handles remain visible.                                                                  |
+| Anchor Cloud                     | Names and positions of the current glyph's anchors.                                                                                                        |
+| RSB Line                         | Advance boundary plus RSB and LSB labels from the native ink box.                                                                                          |
+| Unitizer                         | Vertical grid behind the glyph at UPM / 18 increments; units per em is a class attribute.                                                                  |
+| Nodes Close to Zones             | Rings on on-curves near selected-master zone edges or metric heights.                                                                                      |
+| Imprecise Italic Angle           | Straight segments within 2° of the master slant but not exactly on it.                                                                                     |
+| Smooth Node Angles               | Handle-angle mismatch and handle-length ratio at smooth nodes.                                                                                             |
 
 Anchor Cloud shows local anchors only. A font-wide cloud still needs reliable
 revision-based invalidation. Stroke, text and ring sizes stay constant while

@@ -9,7 +9,6 @@ conflict preflight support, selects compatible local wheels and reports complete
 work before an installation failure. Exact reviewed-template byte parity and import-sentinel/wheel-order smoke checks pass. Existing focused installer tests pass (exit 0, 0.67 seconds).
 Consumer integration, released archives and native execution remain separate checks.
 
-
 ## 2026-11-17 — Task-list cleanup (Issue 258)
 
 - Closed and removed from TODO: T28 App 1.2.20 installer propagation (the legacy installer and `install.vfpyc` were deleted and `install.vfpy` is the fontlab-instamix stub, Unreleased entry below; v1.1.16 compatibility release qualified at `9a41985f`, v1.1.19 tagged), the duplicate reporter/filter/palette row, P04/P05 graph-evidence rows, the additive-recovery review and the Issue 233 independent-review row (obsolete process rows).
@@ -24,8 +23,6 @@ Renamed all 50 bundle suffixes through intermediate paths; preserved stems, IDs,
 Instamix 1.0.8 is published from main `9391218`, with managed legacy-conflict refusal and bootstrap readiness checks. App 1.2.31 wheel/sdist are published on GitHub at `624a07f`; downloaded and installed artifact hashes are verified. App PyPI publication remains open: release workflow `44012812669` failed with `invalid-publisher` and requires an administrative fix. Do not infer App 1.2.31 availability from PyPI.
 
 The exact no-selector Plugmix runner against genuine tagged App 1.2.31 now passes 459 tests and the unchanged coverage checks in 5.69 seconds (`exact-final-released-app.log`). This qualifies source compatibility; Plugmix fresh-main integration, normal hooks, release/artifact delivery, installation and native/Windows migration remain open.
-
-
 
 ## Unreleased
 
@@ -54,8 +51,6 @@ The exact no-selector Plugmix runner against genuine tagged App 1.2.31 now passe
 - Copy the exact reviewed App 1.2.20 installer, preserving declared constraints and managed origins, refusing unverifiable no-uv conditions, and skipping inactive conditional siblings before execution.
 - Align owned bundle-lifecycle fixtures with prepared, dependency-free installer inputs; retain the real requirement guard and assert no-uv App-floor refusal before script/bundle mutation. Preserve both declared App/Fly floor checks.
 - All 30 focused installer/archive/pack checks pass. The genuine source-archive regression already retains exact installer bytes. Bundle/runtime/legal bytes, manifests, project metadata and dependencies remain unchanged. Delivery, the complete installed cohort and native acceptance remain unqualified.
-
-
 
 ## 2026-11-14 — Plugmix 1.1.16 compatibility release qualified
 
@@ -120,7 +115,6 @@ Issue 123's pause and private Pages holds remain. Earlier preparation and
 pending-release wording below is historical; this entry supersedes only its
 bounded release/download status. This ledger successor changes no product code
 or frozen v1.1.15 artifact and requests no new product release.
-
 
 ## 2026-11-14 — Functional work order documented
 
@@ -228,7 +222,6 @@ restored. Three owned peer indexes and all regression fixture indexes stayed
 exact. Independent review, main delivery and CI remain open. ZIP legal files,
 provider admission, release, installation and native acceptance are separate.
 
-
 ## 2026-11-13 — Local ZIP required-input preservation correction
 
 - Preflight README, LICENSE and NOTICE as readable regular files before creating the output directory or opening the archive. Missing-file and permission exceptions retain their native path; invalid file types raise a clear path-bearing ValueError. This closes the local R01 truncation defect without adding an atomic-publishing framework.
@@ -271,7 +264,6 @@ provider admission, release, installation and native acceptance are separate.
 
 - The four MIT SPDX headers (Nodes Close to Zones and Zoom to Selection, in `src/` and the `Extensions/` bundles) now read `Apache-2.0`; both are FontLab reimplementations with no upstream code copied.
 - `NOTICE` retains the verbatim upstream MIT notices (Olli Meier 2019, TzuYuan Yin 2026) with repository commit and LICENSE SHA-256; `tests/test_licence_notices.py` guards them.
-
 
 ## 2026-11-12 — Pack workflow attaches the zip to tag releases (Issue 250)
 
@@ -402,6 +394,7 @@ Checked guide structure and preservation hashes. No product test, native,
 installation, canonical migration or remote-delivery result is claimed.
 
 <!-- this_file: CHANGELOG.md -->
+
 # Changelog
 
 ## 2026-11-10 — Issue 250 documentation round
@@ -500,7 +493,6 @@ Independent review, the normal installed pre-push gate, commit/default delivery,
 canonical adoption, native FontLab behavior and publication remain separate.
 No owner installation or native operation was performed.
 
-
 ## 2026-11-06 — Issue 233 source/build-only site candidate
 
 Added complete authored site pages, the separate 31-package hash-locked
@@ -530,7 +522,6 @@ review, actual main Actions, fresh-epoch generated delivery, installed/native
 acceptance and private P/L remain separate. No product/native suite, owner
 installation, commit, push or Pages operation was performed.
 
-
 ## 2026-11-07 — Exact frontend notices and English search assets
 
 Added exact upstream frontend notices and source-map provenance for the existing MaterialX 10.1.8 payload. Explicit English configuration and a small build hook reject language, corpus, reference, asset-set or hash drift before omitting the 35 unused language helpers. All nine retained core assets, original product legal files, guides, catalogue rows, media, runtime and dependency/build locks are preserved.
@@ -540,13 +531,11 @@ The strict site build and all 35 documentation tests pass. The complete new hook
 Private Pages configuration, grants, requests and publication remain owner-held; this source follow-up adds none.
 No product release or installation is claimed. Prior ordinary artifacts remain bound to their recorded revisions; a later Git revision changes genuine hatch-vcs metadata. Full current source archives include these documentation additions; no unchanged-sdist or whole-wheel identity is asserted. Native acceptance and owner installation remain separate.
 
-
 ## 2026-11-07 — installed icon path-tuple inventory refinement
 
 The current HTML/CSS contains 45 distinct ordered SVG path tuples. A complete scan of the four installed MaterialX icon families finds 43 exact installed matches and two unmatched Lucide tuples, refining the earlier known-candidate inventory. The additional installed match is the Font Awesome version caret-down. Its existing CSS header and full notice retain Font Awesome Free 7.1.0, Fonticons and CC-BY-4.0 icon attribution. The official NPM caret SVG has different raw path bytes; no unmodified-primary SVG, whole-geometry or optimizer-recipe equivalence is claimed. The two unmatched Lucide tuples retain their pinned SCSS source attribution.
 
 A new actual-output regression derives these counts and checks installed matches, unmatched CSS references and the caret header. It fails against the prior 42 count and passes with the corrected metadata. All 36 current documentation tests pass; full strict and independent exact-lock builds match every output byte and mode. Only the legal paragraph, corresponding inventory and legal search row change in the site. Runtime, packaging, generators, vendor assets, full notices, existing guidance and the Fly search fix remain exact. Fresh browser verification and independent review are recorded separately. No private Pages operation, delivery, installed-product upgrade or native acceptance is claimed.
-
 
 ## 2026-11-07 — Reconcile recovered-script tests with App menus
 
@@ -573,7 +562,6 @@ owner installation, product release or private Pages operation is claimed.
 
 Require independent verification, fresh upstream/team reconciliation and normal nonforce integration after important rounds. Move only verified solved TODO scope into cumulative history, update remaining plans and continue authorized work; existing preservation and admission holds remain unchanged.
 
-
 ## 2026-11-13 — Issue 255 Fly consumer source candidate
 
 Route 121 App imports in all 50 Extensions and Show Reporters through `fly.ap`,
@@ -598,14 +586,12 @@ strict build and 37 documentation tests pass with the exact locked environment.
 Independent specification and quality review pass after the bounded fixes.
 Ordinary integration and remote delivery remain pending.
 
-
 Issue 255 review follow-up: declare Fly >=1.3.0 in the pack installer's consumer
 dependency table while preserving the App-only compatibility-library dependency
 and shared installer bytes. The actual installer regression verifies forwarding
 to uv without inherited Fly PYTHONPATH. Bundle coverage failure cases now keep
 startup evidence healthy, independently testing both module families. Bounded
 checks pass 25 tests; the full source recipe passes 437 tests and all gates.
-
 
 Controller verification confirms 437 tests and all 53 complete changed-module
 gates (minimum statements 93.1034%, branches 81.25%, zero exclusions).
@@ -617,14 +603,12 @@ integration, genuine artifact qualification and separate native acceptance.
 
 The documentation requirements lock SHA-256 is `961b3ec6b8ffde319473d3c17325d1699915c236a657a91baef77b5527215070`.
 
-
 Final review corrected only the two new I001 import-order findings in installer
 and runner tests. Ruff 0.16.7 with `--select I001` passes those files; the earlier
 0.14.10 default-selector pass does not establish broad lint acceptance. Controller
 comparison retains existing StepAndRepeat I001, ShowStems/SpeedPunk RUF007,
 startup BLE001, coverage-test I001 and installer FURB192 findings. Bounded tests
 pass 14 cases; the full source suite passes 437 tests and all coverage gates.
-
 
 ## 2026-11-13 — Issue 255 source-distribution selection repair
 

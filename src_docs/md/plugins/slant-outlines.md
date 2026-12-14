@@ -4,7 +4,7 @@ this_file: src_docs/md/plugins/slant-outlines.md
 
 # Slant Outlines
 
-Bundle: `Extensions/filters/SlantOutlines.fontlabfilter`  
+Bundle: `Extensions/filters/SlantOutlines.fontlabfilter`\
 Stable ID: `slant_outlines`
 
 Apply a geometric shear to drawn outlines. Open this filter from the Glyph
@@ -12,10 +12,10 @@ menu, set **Rightward angle (degrees)** and **Pivot Y**, then apply it to select
 of 10° with Pivot Y = 0 leans points above the baseline to the right while
 keeping baseline points fixed. This is geometric slant, not optical correction.
 
-| Parameter | Default | Pure API allowed values |
-| --- | --- | --- |
-| Rightward angle (degrees) (`angle`) | 0° | −85° through 85° |
-| Pivot Y (`pivot_y`) | 0 font units | Finite number |
+| Parameter                           | Default      | Pure API allowed values |
+| ----------------------------------- | ------------ | ----------------------- |
+| Rightward angle (degrees) (`angle`) | 0°           | −85° through 85°        |
+| Pivot Y (`pivot_y`)                 | 0 font units | Finite number           |
 
 The operation is `x = x + tan(angle) * (y - pivot_y)`; Y stays unchanged.
 Positive angles move points above the pivot right and points below it left.
@@ -36,7 +36,6 @@ the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll
 back completed writes. Native Undo/Redo recovery remains unverified.
-
 
 This filter changes every node of the selected glyphs' own outlines in the
 current master, including off-curve controls. It does not transform components,

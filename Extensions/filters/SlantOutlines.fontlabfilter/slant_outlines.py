@@ -17,7 +17,14 @@ class SlantOutlines(Filter):
     name = "slant_outlines"
     title = "Slant Outlines"
     params = (
-        Param("angle", "Rightward angle (degrees)", "float", 0.0, minimum=-85.0, maximum=85.0),
+        Param(
+            "angle",
+            "Rightward angle (degrees)",
+            "float",
+            0.0,
+            minimum=-85.0,
+            maximum=85.0,
+        ),
         Param("pivot_y", "Pivot Y", "float", 0.0),
     )
 

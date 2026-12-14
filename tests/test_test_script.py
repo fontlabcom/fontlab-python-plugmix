@@ -34,7 +34,11 @@ def test_runner_prefers_sibling_worktree_outside_git_cwd(tmp_path):
     uv.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
     uv.chmod(0o755)
     env = os.environ.copy()
-    for name in ("PLUGMIX_FONTLABAPP_SOURCE", "PLUGMIX_PENS_SOURCE", "PLUGMIX_FLY_SOURCE"):
+    for name in (
+        "PLUGMIX_FONTLABAPP_SOURCE",
+        "PLUGMIX_PENS_SOURCE",
+        "PLUGMIX_FLY_SOURCE",
+    ):
         env.pop(name, None)
     env["PATH"] = f"{mock_bin}:{env['PATH']}"
     result = subprocess.run(
@@ -85,14 +89,20 @@ def test_runner_skips_coverage_gate_for_pytest_selectors(tmp_path):
     assert full.returncode == 99, "the full run must execute the coverage gate"
 
 
-@pytest.mark.parametrize("variable, guidance", [
-    ("PLUGMIX_FLY_SOURCE", "fontlab-fly source not found"),
-    ("PLUGMIX_PENS_SOURCE", "fontlab-python-pens checkout not found"),
-])
-def test_runner_when_selected_peer_missing_then_explains_override(tmp_path, variable, guidance):
+@pytest.mark.parametrize(
+    "variable, guidance",
+    [
+        ("PLUGMIX_FLY_SOURCE", "fontlab-fly source not found"),
+        ("PLUGMIX_PENS_SOURCE", "fontlab-python-pens checkout not found"),
+    ],
+)
+def test_runner_when_selected_peer_missing_then_explains_override(
+    tmp_path, variable, guidance
+):
     env = {**os.environ, variable: str(tmp_path / "missing")}
-    result = subprocess.run(["sh", str(SCRIPT)], env=env, capture_output=True,
-                            text=True, check=False)
+    result = subprocess.run(
+        ["sh", str(SCRIPT)], env=env, capture_output=True, text=True, check=False
+    )
     assert result.returncode == 2
     assert guidance in result.stderr and variable in result.stderr
 
@@ -106,9 +116,17 @@ def test_runner_when_fly_override_selected_then_exports_exact_source(tmp_path):
     fly = tmp_path / "fly-checkout"
     (fly / "src/fly").mkdir(parents=True)
     (fly / "src/fly/__init__.py").touch()
-    env = {**os.environ, "PLUGMIX_FLY_SOURCE": str(fly),
-           "PATH": f"{mock_bin}:{os.environ['PATH']}"}
-    result = subprocess.run(["sh", str(SCRIPT), "-k", "unused"], env=env,
-                            capture_output=True, text=True, check=False)
+    env = {
+        **os.environ,
+        "PLUGMIX_FLY_SOURCE": str(fly),
+        "PATH": f"{mock_bin}:{os.environ['PATH']}",
+    }
+    result = subprocess.run(
+        ["sh", str(SCRIPT), "-k", "unused"],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
     assert result.returncode == 0, result.stderr
     assert result.stdout.split(":")[0].strip() == str(fly / "src")

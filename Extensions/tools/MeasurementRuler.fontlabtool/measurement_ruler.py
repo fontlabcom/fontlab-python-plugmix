@@ -75,7 +75,11 @@ class MeasurementRuler(Tool):
         return True
 
     def release(self, event: ToolEvent) -> bool:
-        if event.buttons & 1 or not self.dragging or not self.marks(self.ctx.snapshot()):
+        if (
+            event.buttons & 1
+            or not self.dragging
+            or not self.marks(self.ctx.snapshot())
+        ):
             return False
         self.end = endpoint(self.origin, event)
         self.dragging = False

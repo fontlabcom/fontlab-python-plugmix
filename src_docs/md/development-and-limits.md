@@ -4,7 +4,6 @@ this_file: src_docs/md/development-and-limits.md
 
 # Development and limits
 
-
 Use arm64 Python 3.11 and owned sibling App, Pens and Fly (>=1.3.0) sources.
 The runner explicitly prepares Pens and selects Fly's `src` on `PYTHONPATH`.
 Set `PLUGMIX_PENS_SOURCE` or `PLUGMIX_FLY_SOURCE` to select other owned

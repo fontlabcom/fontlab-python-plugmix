@@ -306,7 +306,14 @@ def test_boot_uninstall_keeps_owner_when_palette_refuses_close(monkeypatch):
     boot.uninstall()
     assert boot._state is None
     assert calls == [
-        "palette", "palette", "general", "tool", "filter", "menu", "reporter", "painter"
+        "palette",
+        "palette",
+        "general",
+        "tool",
+        "filter",
+        "menu",
+        "reporter",
+        "painter",
     ]
 
 

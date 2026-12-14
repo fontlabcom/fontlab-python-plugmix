@@ -45,8 +45,10 @@ class AppMenus(Menus):
     def add_action(self, section, title, callback, *, checkable=False):
         if section == "Glyph":
             assert title in {
-                "Plugmix: Delete Small Paths…", "Plugmix: Move Outlines…",
-                "Plugmix: Round Outline to Grid…", "Plugmix: Scale Outlines…",
+                "Plugmix: Delete Small Paths…",
+                "Plugmix: Move Outlines…",
+                "Plugmix: Round Outline to Grid…",
+                "Plugmix: Scale Outlines…",
                 "Plugmix: Slant Outlines…",
             }
             assert not checkable
@@ -56,7 +58,11 @@ class AppMenus(Menus):
         if not isinstance(section, Submenu):
             return super().add_action(section, title, callback, checkable=checkable)
         if (section.parent, section.title) == ("Window", "Panels"):
-            assert title in {"Reporters", "Step and Repeat", "Plugmix: Step and Repeat Panel"}
+            assert title in {
+                "Reporters",
+                "Step and Repeat",
+                "Plugmix: Step and Repeat Panel",
+            }
             assert checkable == (title != "Reporters")
             token = len(self.actions) + 1
             section.entries.append(title)
@@ -85,12 +91,14 @@ def app_runtime(tmp_path, monkeypatch):
     monkeypatch.setattr(boot, "select_backend", lambda *args: Painters())
     for kind in ("ToolHost", "GeneralHost"):
         monkeypatch.setattr(
-            boot, kind,
+            boot,
+            kind,
             lambda *args: SimpleNamespace(install=lambda: None, close=lambda: None),
         )
     monkeypatch.setattr(DuplicateAnchors, "handle_size", 8)
     monkeypatch.setattr(
-        compatibility_boot, "_runtime",
+        compatibility_boot,
+        "_runtime",
         lambda: pytest.fail("Recovered scripts must use the App runtime"),
     )
     yield path
@@ -100,45 +108,45 @@ def app_runtime(tmp_path, monkeypatch):
 @pytest.mark.parametrize(
     "filename, name",
     [
-        ('All Angles.py', 'all_angles'),
-        ('Anchor Cloud.py', 'anchor_cloud'),
-        ('Angled Handles.py', 'angled_handles'),
-        ('Blindfold.py', 'blindfold'),
-        ('Center Lines.py', 'center_lines'),
-        ('Color Toner.py', 'color_toner'),
-        ('Crosshair.py', 'crosshair'),
-        ('Duplicate Anchor Rings.py', 'duplicate_anchors'),
-        ('Emphasise Selected Handles.py', 'only_selected_handles'),
-        ('Glyph Focus.py', 'glyph_focus'),
-        ('Imprecise Italic Angle.py', 'imprecise_italic_angle'),
-        ('Kern Indicator.py', 'kern_indicator'),
-        ('Node Count.py', 'node_count'),
-        ('Node Indexes.py', 'node_indexes'),
-        ('Nodes Close to Zones.py', 'nodes_close_to_zones'),
-        ('Off-curve Handles Outside Bounds.py', 'offcurve_outside_bounds'),
-        ('RSB Line.py', 'rsb_line'),
-        ('Rekha Viewer.py', 'rekha'),
-        ('Segment Length.py', 'segment_length'),
-        ('Selected Node Coordinates.py', 'selected_coordinates'),
-        ('Show Background.py', 'show_background'),
-        ('Show Character.py', 'show_character'),
-        ('Show Export Status.py', 'export_status'),
-        ('Show Global Glyph.py', 'global_glyph'),
-        ('Show Glyphs In Label Color.py', 'glyphs_in_label_color'),
-        ('Show Interpolation.py', 'show_interpolation'),
-        ('Show Kerning Group Reference.py', 'kerning_group_reference'),
-        ('Show Label Color.py', 'label_color'),
-        ('Show Rotated.py', 'show_rotated'),
-        ('Show Siblings.py', 'siblings'),
-        ('Show Stems.py', 'show_stems'),
-        ('Smart Plumblines.py', 'smart_plumblines'),
-        ('Smooth Node Angles.py', 'smooth_node_angles'),
-        ('Speed Punk.py', 'speed_punk'),
-        ('Stem Thickness.py', 'stem_thickness'),
-        ('Tops and Bottoms.py', 'tops_and_bottoms'),
-        ('Two Point Distance.py', 'two_point_distance'),
-        ('Unitizer.py', 'unitizer'),
-        ('Vertical Metrics.py', 'vertical_metrics'),
+        ("All Angles.py", "all_angles"),
+        ("Anchor Cloud.py", "anchor_cloud"),
+        ("Angled Handles.py", "angled_handles"),
+        ("Blindfold.py", "blindfold"),
+        ("Center Lines.py", "center_lines"),
+        ("Color Toner.py", "color_toner"),
+        ("Crosshair.py", "crosshair"),
+        ("Duplicate Anchor Rings.py", "duplicate_anchors"),
+        ("Emphasise Selected Handles.py", "only_selected_handles"),
+        ("Glyph Focus.py", "glyph_focus"),
+        ("Imprecise Italic Angle.py", "imprecise_italic_angle"),
+        ("Kern Indicator.py", "kern_indicator"),
+        ("Node Count.py", "node_count"),
+        ("Node Indexes.py", "node_indexes"),
+        ("Nodes Close to Zones.py", "nodes_close_to_zones"),
+        ("Off-curve Handles Outside Bounds.py", "offcurve_outside_bounds"),
+        ("RSB Line.py", "rsb_line"),
+        ("Rekha Viewer.py", "rekha"),
+        ("Segment Length.py", "segment_length"),
+        ("Selected Node Coordinates.py", "selected_coordinates"),
+        ("Show Background.py", "show_background"),
+        ("Show Character.py", "show_character"),
+        ("Show Export Status.py", "export_status"),
+        ("Show Global Glyph.py", "global_glyph"),
+        ("Show Glyphs In Label Color.py", "glyphs_in_label_color"),
+        ("Show Interpolation.py", "show_interpolation"),
+        ("Show Kerning Group Reference.py", "kerning_group_reference"),
+        ("Show Label Color.py", "label_color"),
+        ("Show Rotated.py", "show_rotated"),
+        ("Show Siblings.py", "siblings"),
+        ("Show Stems.py", "show_stems"),
+        ("Smart Plumblines.py", "smart_plumblines"),
+        ("Smooth Node Angles.py", "smooth_node_angles"),
+        ("Speed Punk.py", "speed_punk"),
+        ("Stem Thickness.py", "stem_thickness"),
+        ("Tops and Bottoms.py", "tops_and_bottoms"),
+        ("Two Point Distance.py", "two_point_distance"),
+        ("Unitizer.py", "unitizer"),
+        ("Vertical Metrics.py", "vertical_metrics"),
     ],
 )
 def test_reporter_bundle_when_enabled_twice_then_registers_once_and_menu_disables(
@@ -156,7 +164,7 @@ def test_reporter_bundle_when_enabled_twice_then_registers_once_and_menu_disable
     saved = json.loads(app_runtime.read_text())
     assert saved["enabled"] == [name] and saved["preserved"] is True
     title = registry.available("reporter")[name].title.removeprefix("Show ")
-    token, = [token for token, label in state.menus.titles.items() if label == title]
+    (token,) = [token for token, label in state.menus.titles.items() if label == title]
     action, toggle = state.menus.actions[token]
     toggle()
     assert registry.enabled() == () and action.checked is False
@@ -172,24 +180,34 @@ def test_bundle_boot_when_run_twice_then_installs_all_reporter_actions(app_runti
     boot.install()
     assert boot._state is state
     assert len(registry.available("reporter")) == 39
-    assert len(state.menus.actions) == 47  # reporters, Hide All, five Filters, Palette, core panel
-    submenu, = [value for value in state.menus.menus.values()
-                if (value.parent, value.title) == ("View", "Reporters")]
+    assert (
+        len(state.menus.actions) == 47
+    )  # reporters, Hide All, five Filters, Palette, core panel
+    (submenu,) = [
+        value
+        for value in state.menus.menus.values()
+        if (value.parent, value.title) == ("View", "Reporters")
+    ]
     assert (submenu.parent, submenu.title) == ("View", "Reporters")
-    labels = sorted(cls.title.removeprefix("Show ")
-                    for cls in registry.available("reporter").values())
+    labels = sorted(
+        cls.title.removeprefix("Show ")
+        for cls in registry.available("reporter").values()
+    )
     assert submenu.entries == labels + ["-", "Hide All"]
     assert registry.enabled() == () and state.painters.calls == []
     assert json.loads(app_runtime.read_text())["preserved"] is True
     for name in ("node_indexes", "center_lines"):
         title = registry.available("reporter")[name].title.removeprefix("Show ")
-        token, = [token for token, label in state.menus.titles.items() if label == title]
+        (token,) = [
+            token for token, label in state.menus.titles.items() if label == title
+        ]
         action, toggle = state.menus.actions[token]
         toggle()
         assert action.checked is True
     assert registry.enabled() == ("center_lines", "node_indexes")
-    hide_token, = [token for token, title in state.menus.titles.items()
-                   if title == "Hide All"]
+    (hide_token,) = [
+        token for token, title in state.menus.titles.items() if title == "Hide All"
+    ]
     state.menus.actions[hide_token][1]()
     assert registry.enabled() == ()
     assert all(not state.menus.action(token).checked for token in state.menus.titles)

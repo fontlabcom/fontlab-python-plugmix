@@ -128,8 +128,15 @@ def test_show_stems_when_flattening_then_adjacent_edges_keep_order(glyph):
     assert list(reporter._edges(empty)) == []
     line = Contour((Node(1, 2, True, False), Node(3, 4, True, False)), False)
     assert list(reporter._edges(replace(glyph, contours=(line,)))) == [((1, 2), (3, 4))]
-    curve = Contour((Node(0, 0, True, False), Node(0, 24, False, False),
-                     Node(24, 24, False, False), Node(24, 0, True, False)), False)
+    curve = Contour(
+        (
+            Node(0, 0, True, False),
+            Node(0, 24, False, False),
+            Node(24, 24, False, False),
+            Node(24, 0, True, False),
+        ),
+        False,
+    )
     edges = list(reporter._edges(replace(glyph, contours=(curve,))))
     assert len(edges) == 24
     assert edges[0][0] == (0, 0) and edges[-1][1] == (24, 0)

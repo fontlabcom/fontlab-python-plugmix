@@ -19,7 +19,9 @@ WORKFLOW = (ROOT / ".github/workflows/pack.yml").read_text(encoding="utf-8")
 
 def _job(name: str) -> str:
     """Return the text of one top-level job block."""
-    m = re.search(rf"^  {name}:\n(.*?)(?=^  \w[\w-]*:\n|\Z)", WORKFLOW, re.DOTALL | re.MULTILINE)
+    m = re.search(
+        rf"^  {name}:\n(.*?)(?=^  \w[\w-]*:\n|\Z)", WORKFLOW, re.DOTALL | re.MULTILINE
+    )
     assert m, name
     return m.group(1)
 
@@ -35,7 +37,9 @@ def test_workflow_when_read_then_pinned_without_secrets_and_default_read_only():
 
 
 def test_workflow_when_read_then_only_release_job_can_write_and_only_contents():
-    assert re.findall(r"^  (\w[\w-]*):\n", WORKFLOW.split("jobs:")[1], re.MULTILINE) == [
+    assert re.findall(
+        r"^  (\w[\w-]*):\n", WORKFLOW.split("jobs:")[1], re.MULTILINE
+    ) == [
         "pack",
         "release",
     ]
@@ -121,7 +125,9 @@ def test_check_pack_when_entry_removed_or_added_then_reports_it(pack, tmp_path):
 
 
 @pytest.mark.parametrize("missing", [None, "LICENSE", "NOTICE"])
-def test_check_pack_when_legal_members_present_or_missing_then_checks_required_names(pack, tmp_path, missing):
+def test_check_pack_when_legal_members_present_or_missing_then_checks_required_names(
+    pack, tmp_path, missing
+):
     candidate = tmp_path / "legal.zip"
     with zipfile.ZipFile(pack) as src, zipfile.ZipFile(candidate, "w") as dst:
         for info in src.infolist():
@@ -130,4 +136,6 @@ def test_check_pack_when_legal_members_present_or_missing_then_checks_required_n
         for name in ("LICENSE", "NOTICE"):
             if name != missing:
                 dst.writestr(name, (ROOT / name).read_bytes())
-    assert check_pack.check_pack(candidate) == ([f"missing {missing}"] if missing else [])
+    assert check_pack.check_pack(candidate) == (
+        [f"missing {missing}"] if missing else []
+    )

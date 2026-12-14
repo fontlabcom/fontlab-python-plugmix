@@ -16,19 +16,38 @@ EXPECTED_BUNDLES = 50
 
 def check_pack(zip_path: Path, root: Path = ROOT) -> list[str]:
     """Return the problems found in ``zip_path``; an empty list means the pack is sound."""
-    wanted = sorted(row["bundle"] + "/plugin.json" for row in json.loads((root / "tests/bundle-map.json").read_text()))
+    wanted = sorted(
+        row["bundle"] + "/plugin.json"
+        for row in json.loads((root / "tests/bundle-map.json").read_text())
+    )
     with zipfile.ZipFile(zip_path) as zf:
         names = zf.namelist()
     problems = []
     if len(wanted) != EXPECTED_BUNDLES:
-        problems.append(f"bundle-map lists {len(wanted)} bundles, expected {EXPECTED_BUNDLES}")
+        problems.append(
+            f"bundle-map lists {len(wanted)} bundles, expected {EXPECTED_BUNDLES}"
+        )
     if sorted(n for n in names if n.endswith("/plugin.json")) != wanted:
         problems.append("zip plugin.json files differ from tests/bundle-map.json")
-    for required in ("README.md", "LICENSE", "NOTICE", "Scripts/Plugmix/Show Reporters.py"):
+    for required in (
+        "README.md",
+        "LICENSE",
+        "NOTICE",
+        "Scripts/Plugmix/Show Reporters.py",
+    ):
         if required not in names:
             problems.append(f"missing {required}")
-    problems += [f"bytecode in zip: {n}" for n in names if "__pycache__" in n or n.endswith(".pyc")]
-    problems += [f"unexpected top-level entry: {n}" for n in names if not n.startswith(("Extensions/", "Scripts/")) and n not in {"README.md", "LICENSE", "NOTICE"}]
+    problems += [
+        f"bytecode in zip: {n}"
+        for n in names
+        if "__pycache__" in n or n.endswith(".pyc")
+    ]
+    problems += [
+        f"unexpected top-level entry: {n}"
+        for n in names
+        if not n.startswith(("Extensions/", "Scripts/"))
+        and n not in {"README.md", "LICENSE", "NOTICE"}
+    ]
     return problems
 
 

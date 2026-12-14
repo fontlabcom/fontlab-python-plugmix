@@ -4,7 +4,7 @@ this_file: src_docs/md/plugins/round-outline-to-grid.md
 
 # Round Outline to Grid
 
-Bundle: `Extensions/filters/RoundOutlineToGrid.fontlabfilter`  
+Bundle: `Extensions/filters/RoundOutlineToGrid.fontlabfilter`\
 Stable ID: `round_outline_to_grid`
 
 Round fractional outline coordinates to a regular grid before checking point
@@ -12,9 +12,9 @@ alignment. Open this filter from the Glyph menu, set **Grid spacing**, and apply
 the selected glyphs. A grid of 1 rounds to whole font units; 0.5 gives half-unit
 positions. Review curves afterwards: rounding handles can alter their shape.
 
-| Parameter | Default | Pure API allowed values |
-| --- | --- | --- |
-| Grid spacing (`grid`) | 1 font unit | At least 0.000001 |
+| Parameter             | Default     | Pure API allowed values |
+| --------------------- | ----------- | ----------------------- |
+| Grid spacing (`grid`) | 1 font unit | At least 0.000001       |
 
 Coordinates are rounded independently to the nearest grid multiple. Halfway
 values round toward positive infinity: on a unit grid, 0.5 becomes 1 and −0.5
@@ -37,7 +37,6 @@ the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll
 back completed writes. Native Undo/Redo recovery remains unverified.
-
 
 This filter changes every node of the selected glyphs' own outlines in the
 current master, including off-curve controls. It does not transform components,

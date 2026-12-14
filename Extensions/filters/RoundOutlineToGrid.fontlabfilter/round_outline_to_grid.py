@@ -16,9 +16,7 @@ class RoundOutlineToGrid(Filter):
 
     name = "round_outline_to_grid"
     title = "Round Outline to Grid"
-    params = (
-        Param("grid", "Grid spacing", "float", 1.0, minimum=0.000001),
-    )
+    params = (Param("grid", "Grid spacing", "float", 1.0, minimum=0.000001),)
 
     def compute(self, snapshot: GlyphSnapshot, values: Mapping[str, Any]) -> LayerEdit:
         """Change coordinates only, retaining contour topology and node metadata."""
@@ -29,7 +27,10 @@ class RoundOutlineToGrid(Filter):
             if not (isfinite(node.x) and isfinite(node.y)):
                 raise ValueError("Outline coordinates must be finite")
             try:
-                x, y = floor(node.x / grid + 0.5) * grid, floor(node.y / grid + 0.5) * grid
+                x, y = (
+                    floor(node.x / grid + 0.5) * grid,
+                    floor(node.y / grid + 0.5) * grid,
+                )
             except (OverflowError, ValueError) as error:
                 raise ValueError("Outline coordinate overflow") from error
             if not (isfinite(x) and isfinite(y)):

@@ -42,13 +42,13 @@ bundle. Core API imports use `fly.ap.plugins` (Fly >=1.3.0); bundle-local helper
 relative imports. Bundle code runs as trusted Python code, with the same access
 as a FontLab script. Invalid manifests/imports are logged and skipped.
 
-| Kind | Folder | Suffix | Base class |
-| --- | --- | --- | --- |
-| reporter | reporters | .fontlabreporter | Reporter |
-| filter | filters | .fontlabfilter | Filter |
-| tool | tools | .fontlabtool | Tool |
-| palette | palettes | .fontlabpalette | Palette |
-| general | general | .fontlabgeneral | General |
+| Kind     | Folder    | Suffix           | Base class |
+| -------- | --------- | ---------------- | ---------- |
+| reporter | reporters | .fontlabreporter | Reporter   |
+| filter   | filters   | .fontlabfilter   | Filter     |
+| tool     | tools     | .fontlabtool     | Tool       |
+| palette  | palettes  | .fontlabpalette  | Palette    |
+| general  | general   | .fontlabgeneral  | General    |
 
 Discovery is sorted and repeated discovery retains class identity. Restart
 FontLab to load changed bundle source. `Reporter.compute()` takes immutable
