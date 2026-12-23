@@ -4,6 +4,8 @@
 from importlib import import_module
 from typing import Any
 
+from fontlabapp.core.scripting import LayerEditRefused
+
 from fontlab_plugmix import snapshot
 from fontlab_plugmix.backend import active_glyph_map
 from fontlab_plugmix.reporter import Reporter
@@ -48,7 +50,13 @@ class ToolBridge:
         self._reported: set[tuple[str, str]] = set()
 
     def _error(self, name: str, error: Exception) -> None:
-        """Report each callback failure once, including a failing sink."""
+        """Show each refused edit and report unexpected callback failures once."""
+        if isinstance(error, LayerEditRefused):
+            try:
+                self.services.menus.main_window().statusBar().showMessage(str(error))
+                return
+            except Exception:  # noqa: BLE001, S110 - fall back to the guarded sink
+                pass
         key = name, f"{type(error).__name__}: {error}"
         if key in self._reported:
             return

@@ -30,7 +30,7 @@ a value rounded to zero fails validation.
 ## Scope and safety
 
 The four coordinate filters use App's coordinate writer. Like the rest of the
-pack, they require `fontlab-fontlabapp>=1.2.31`.
+pack, they require `fontlab-fontlabapp>=1.2.44`.
 
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll

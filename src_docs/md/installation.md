@@ -9,7 +9,7 @@ Choose the separate compatibility package only if you need the older runtime.
 
 ## App Extensions
 
-1. Run App's `install.vfpy` first. Use `fontlab-fontlabapp>=1.2.31`. Instamix adds
+1. Run App's `install.vfpy` first. Use `fontlab-fontlabapp>=1.2.44`. Instamix adds
    App's marked startup block to `initScript.py` and preserves existing contents.
    Run App's installer again after updating App to refresh the recorded version.
 2. From a source checkout, open Plugmix's `install.vfpy` in FontLab to install
@@ -37,7 +37,7 @@ acceptance checks; these instructions do not claim those checks have passed.
 ## Coordinate-filter App requirement
 
 The four coordinate filters use App's coordinate writer. Like the rest of the
-pack, they require `fontlab-fontlabapp>=1.2.31`.
+pack, they require `fontlab-fontlabapp>=1.2.44`.
 
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll

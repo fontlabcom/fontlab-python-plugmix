@@ -5,6 +5,8 @@ from importlib import import_module
 from math import isfinite
 from typing import Any
 
+from fontlabapp.core.scripting import LayerEditRefused
+
 from fontlab_plugmix import snapshot
 from fontlab_plugmix.filters.apply import _targets_safe
 from fontlab_plugmix.kinds import Services
@@ -100,7 +102,10 @@ def repeat_selected(
     count, dx, dy = _values(values)
     if count == 0:
         return None, None, "Count is zero; nothing to repeat."
-    active = snapshot.active_glyph(services.fontlab)
+    try:
+        active = snapshot.active_glyph(services.fontlab, editing=True)
+    except LayerEditRefused as error:
+        return None, None, str(error)
     if active is None:
         return None, None, "No active glyph."
     outlines = outlines or import_module("fontlabapp.outline_writer")

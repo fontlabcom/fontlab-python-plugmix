@@ -2,6 +2,18 @@
 this_file: WORK.md
 ---
 
+## 2026-12-23 — Issue 260, per-glyph location
+
+Fix round 1 raised both App requirements and all 50 bundle minimums to
+1.2.44. The manifests reject 1.2.43 and accept 1.2.44. The ordinary
+`./test.sh` dependency resolution rejected the unreleased App checkout.
+
+For paired source testing only, `SETUPTOOLS_SCM_PRETEND_VERSION=1.2.44+local`
+labelled SCM builds in an isolated uv cache. With Python 3.11 and
+`HATCH_BUILD_NO_HOOKS=1`, `./test.sh` passed 461 tests and the coverage gate
+(98% overall). The existing App tag-history test skipped because the
+checkout lacks v1.2.9. Released App 1.2.44 and live FontLab remain untested.
+
 ## Current state
 
 All 50 bundles have descriptions. Startup tests now run App’s marked hook and check preservation of existing startup code. ./test.sh passed before and after with 458 passes, one missing historical App tag check skipped and 98% coverage. The separate Scripts branch run passed. Native checks remain open.

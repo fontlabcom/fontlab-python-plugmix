@@ -31,7 +31,7 @@ Extensions/reporters/NodeIndexes.fontlabreporter/
   "kind": "reporter",
   "version": "1.0.0",
   "entry": "node_indexes:NodeIndexes",
-  "min_app_version": "1.2.31"
+  "min_app_version": "1.2.44"
 }
 ```
 
@@ -74,4 +74,4 @@ The four coordinate filters preserve components, anchors, advance widths and
 native curve types. Tools do not change geometry. Their pages describe scope,
 parameters and interaction limits; native verification remains open.
 
-All 50 bundles require App 1.2.31 or later. Run App’s `install.vfpy` first so Instamix adds the startup hook. See the [catalogue](../src_docs/md/app-menu-scripts.md) for a description of each bundle.
+All 50 bundles require App 1.2.44 or later. Run App’s `install.vfpy` first so Instamix adds the startup hook. See the [catalogue](../src_docs/md/app-menu-scripts.md) for a description of each bundle.

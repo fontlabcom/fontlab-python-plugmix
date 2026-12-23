@@ -16,7 +16,7 @@ The wheel is the compatibility package only and contains no Extensions.
 
 Run App's `install.vfpy` in FontLab first. It records the App version and uses
 Instamix to add the startup hook that discovers bundles. Run it again after
-updating App. All 50 bundles require `fontlab-fontlabapp>=1.2.31`.
+updating App. All 50 bundles require `fontlab-fontlabapp>=1.2.44`.
 
 From a source checkout, open Plugmix's `install.vfpy` in FontLab. It bootstraps
 [Instamix](https://github.com/fontlabcom/fontlab-python-instamix) if needed,
@@ -44,7 +44,7 @@ leaves startup to App and does not install the compatibility package.
 an undoable Filter, a dockable Palette, a native Tool and a General menu command.
 Its code, tests, dependencies and legal attribution are retained.
 
-For this runtime, install the package and `fontlab-fontlabapp>=1.2.31` in FontLab's
+For this runtime, install the package and `fontlab-fontlabapp>=1.2.44` in FontLab's
 Python 3.11 environment and explicitly call `fontlab_plugmix.install()` once per
 session. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
 Native per-canvas painters

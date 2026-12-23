@@ -7,6 +7,9 @@ from importlib import import_module
 from time import monotonic
 from typing import Any
 
+from fontlabapp.components.decompose import owner_master
+from fontlabapp.core.scripting import editable_layer, presented_layer
+
 
 @dataclass(frozen=True)
 class Node:
@@ -79,7 +82,7 @@ class NativeSource:
 
 @dataclass(frozen=True)
 class ActiveGlyph:
-    """Checked current glyph and its selected-master layer for palette actions."""
+    """Checked current glyph and its displayed layer for palette actions."""
 
     package: Any
     glyph: Any
@@ -89,6 +92,7 @@ class ActiveGlyph:
 def active_glyph(
     fontlab: Any,
     *,
+    editing: bool = False,
     items: Callable[[Callable[[], Any]], list[Any]] | None = None,
 ) -> ActiveGlyph | None:
     """Resolve the active canvas slot against the workspace's current package."""
@@ -113,8 +117,8 @@ def active_glyph(
                 or int(glyph.package.fgId) != int(package.fgId)
             ):
                 return None
-            name = str(info.symbol.layerName)
-            layer = glyph.findLayer(name or package.master)
+            resolve = editable_layer if editing else presented_layer
+            layer = resolve(info, legacy_master=package.master)
             return (
                 None
                 if layer is None or layer.isNull
@@ -131,6 +135,9 @@ def palette_key(
     """Read a cheap revision and node-selection key without a full snapshot."""
     if active is None:
         return None
+    if getattr(active.layer, "name", None) == "#instance":
+        # FontLab reuses this layer without changing the glyph revision.
+        return (object(),)
     if items is None:
         items = import_module("fontlabapp.qtsafe").qt_list
     stamp = active.glyph.lastModified
@@ -150,12 +157,16 @@ def palette_key(
         str(active.package.master),
         revision,
         tuple(selected),
+        getattr(active.layer, "id", None),
+        getattr(active.layer, "name", None),
     )
 
 
 def selected_layers() -> Any:
-    """Read the active Font/Glyph window selection through App's checked adapter."""
-    return import_module("fontlabapp.layer_selection").capture(monotonic() + 2)
+    """Require editable targets for filter operations."""
+    return import_module("fontlabapp.layer_selection").capture(
+        monotonic() + 2, editing=True
+    )
 
 
 def select_contours(
@@ -187,12 +198,12 @@ def select_contours(
 
 
 def resolve_source(info: Any) -> NativeSource | None:
-    """Use the same glyph → current-master layer path as anchor rings."""
+    """Read the displayed layer, including interpolated instances, for painting."""
     glyph = info.glyph
     if glyph is None or glyph.isNull:
         return None
     package = glyph.package
-    layer = glyph.findLayer(package.master)
+    layer = presented_layer(info, legacy_master=package.master)
     if layer is None or layer.isNull:
         return None
     return NativeSource(package, layer)
@@ -260,7 +271,8 @@ def capture(
     if items is None:
         items = import_module("fontlabapp.qtsafe").qt_list
     layer, package = source.layer, source.package
-    metrics = fontlab.FontMetrics(package, package.master)
+    owner = owner_master(package, layer, items)
+    metrics = fontlab.FontMetrics(package, owner)
     pins = items(lambda: layer.anchors)
     anchors = tuple(
         Anchor(str(pin.name), float(pin.point.x()), float(pin.point.y()))
@@ -274,7 +286,7 @@ def capture(
         # OpenType post uses counter-clockwise degrees from vertical.
         -float(package.italicAngle_value),
         float(package.upm),
-        _zones(package, items) if include_zones else (),
+        _zones(package, items) if include_zones and owner == package.master else (),
     )
     return GlyphSnapshot(
         _contours(layer, items),

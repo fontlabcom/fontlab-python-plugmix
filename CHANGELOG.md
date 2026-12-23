@@ -6,6 +6,15 @@ this_file: CHANGELOG.md
 
 Clarified bundle descriptions and installation, retired the duplicate startup snippet in favour of App’s Instamix hook, and trimmed the remaining checks.
 
+## Unreleased — Issue 260
+
+Reporters and palettes follow the layer displayed for each glyph in text.
+Named master overrides use that master's metrics. Tool and General edits,
+contour selection and Step and Repeat refuse read-only occurrences.
+Tools show each refusal in the status bar. Step and Repeat returns the reason
+to the palette. Filters require editable targets. Palettes refresh reused
+instance layers. The package and all 50 bundles require App 1.2.44 or later.
+
 ## 2026-11-18 — Issue 271 installer source alignment
 
 The generated installer matches the reviewed Instamix 1.0.18 template: it requires
