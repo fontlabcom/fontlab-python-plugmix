@@ -13,7 +13,8 @@ Choose the separate compatibility package only if you need the older runtime.
    App's marked startup block to `initScript.py` and preserves existing contents.
    Run App's installer again after updating App to refresh the recorded version.
 2. From a source checkout, open Plugmix's `install.vfpy` in FontLab to install
-   the bundles and the Show Reporters action. It requests `fontlab-fontlabapp>=1.2.44`
+   the bundles and the Show Reporters action. It requires Instamix 1.0.21 or later
+   and requests `fontlab-fontlabapp>=1.2.44`
    and `fontlab-fly>=1.3.0`. If using the ZIP instead, install Fly 1.3.0 or later
    and its providers
    in FontLab's Python 3.11 environment and copy the `Extensions` and `Scripts`
@@ -46,7 +47,7 @@ back completed writes. Native Undo/Redo recovery remains unverified.
 
 ## Compatibility package
 
-From an authorized checkout, install the compatibility package and `fontlab-fontlabapp>=1.2.44` in the owner-managed FontLab Python 3.11 arm64 environment. In an isolated ordinary development environment, the package can be installed with `uv pip install .` once the required App distribution is available. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
+From a source checkout, install the compatibility package and `fontlab-fontlabapp>=1.2.44` in the owner-managed FontLab Python 3.11 arm64 environment. In an isolated ordinary development environment, the package can be installed with `uv pip install .` once the required App distribution is available. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
 
 Start the retained compatibility runtime explicitly with
 `fontlab_plugmix.install()` once per session. Keep App’s startup hook disabled in that session.

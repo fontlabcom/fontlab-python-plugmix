@@ -62,12 +62,11 @@ check for unique or attached owner work before removing obsolete items.
 
 ## CI and documentation
 
-Full-suite CI needs owner-approved read access to its App and Pens sources.
-Run the repository recipe there with the required Fly source and verify the
-bundle, startup and compatibility coverage gates. Keep the installed pre-push
-hook and the existing per-module coverage floors.
+Run the full CI recipe with the public App, Pens and Fly sources. Verify the
+bundle, startup and compatibility coverage gates. Keep the per-module coverage
+floors and the pre-push gate for repository tests and lint.
 
-Qualify the 1.1.25 main and tag CI runs and verify the downloadable Extensions
-ZIP, wheel and sdist and PyPI publication. Run the complete locked documentation
-suite on merged main and verify generated-output parity in the Documentation
-workflow. Private Pages publication stays owner-held.
+Verify the 1.1.25 main and tag CI runs, GitHub release assets (Extensions ZIP,
+wheel and sdist), and trusted publication to PyPI via `.github/workflows/release.yml`.
+Run the complete locked documentation suite on merged main, verify generated
+output parity in the Documentation workflow, and check the published site.

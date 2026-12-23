@@ -8,6 +8,8 @@ this_file: CHANGELOG.md
 
 Clarified bundle descriptions and installation, retired the duplicate startup snippet in favour of App’s Instamix hook, and trimmed the remaining checks.
 
+- `install.vfpy` now updates Instamix to 1.0.21 or later, which never deletes the user's own links or folders.
+
 ### Unreleased — Issue 260
 
 Reporters and palettes follow the layer displayed for each glyph in text.

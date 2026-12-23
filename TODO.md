@@ -19,6 +19,6 @@ this_file: TODO.md
 - [ ] Test Contour Picker selection and Shift toggling on open, cubic and quadratic contours. Check that components stay unchanged.
 - [ ] Run the nine Issue 211 native probes and verify the four fixes together.
 - [ ] Before retiring the compatibility package or shim, check external users or allow a deprecation period. Verify replacements, recovery, attribution and attached owner work.
-- [ ] Run the full suite and coverage checks in CI once App and Pens sources are available there.
-- [ ] Verify 1.1.25 main and tag CI, the downloaded Extensions ZIP, wheel and sdist, and PyPI publication.
-- [ ] Run the locked docs suite on main and compare generated pages with the build output. Private Pages publication stays owner-held.
+- [ ] Run the full suite and coverage checks in CI with the public App, Pens and Fly sources.
+- [ ] Verify 1.1.25 main and tag CI, the Extensions ZIP, wheel and sdist from the GitHub release, and PyPI publication.
+- [ ] Run the locked docs suite on main and compare generated pages with the build output. Check the [published site](https://code.fontlab.com/fontlab-python-plugmix/).

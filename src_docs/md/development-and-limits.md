@@ -29,7 +29,7 @@ owners and temporary preferences. Reporter behavior assertions are retained with
 imports redirected to bundle modules. Registration tests cover repeated enable,
 menu disable, unknown preferences and failed-save rollback. These offline checks
 do not establish native rendering, owner installation, installed artifact
-contents or publication. Keep the ordinary installed pre-push gate active.
+contents or publication. The pre-push gate runs the repository's tests and a lint check.
 
 ## Remaining acceptance
 
@@ -48,4 +48,4 @@ still requires a full consumer, distribution, source-recovery and licence audit.
 
 Use a separate Python 3.13 environment and uv 0.13.7, installing the exact hash-locked `src_docs/requirements.txt`. Run `sh src_docs/build.sh` and `python -m unittest discover -s tests_docs -v`. These checks build complete catalogue pages without importing App or Plugmix. The build captures the source commit's timestamp once and both main-triggered jobs use it. A generated output child must be a direct docs-only child of the source SHA with identical non-doc source. The read-only second job checks the actual immutable output and requires full tracked and untracked parity.
 
-Earlier recovery test results remain historical source qualification and do not qualify the current Extensions tuple. No product code, fixtures, startup script, recovery hash pin or licence is changed by this site. Publication, owner installation and native FontLab rendering remain separate. Private Pages configuration, permissions and requests stay owner-held.
+Earlier recovery tests apply to the revisions they tested. The published site check, owner installation and native FontLab rendering remain separate.

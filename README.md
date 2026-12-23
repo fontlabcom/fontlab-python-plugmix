@@ -20,7 +20,8 @@ Instamix to add the startup hook that discovers bundles. Run it again after
 updating App. All 50 bundles require `fontlab-fontlabapp>=1.2.44`.
 
 From a source checkout, open Plugmix's `install.vfpy` in FontLab. It bootstraps
-[Instamix](https://github.com/fontlabcom/fontlab-python-instamix) if needed,
+[Instamix](https://github.com/fontlabcom/fontlab-python-instamix) 1.0.21 or later
+if needed,
 requests `fontlab-fontlabapp>=1.2.44` and `fontlab-fly>=1.3.0`, links the bundles
 into `Extensions/<kind>/` and installs `Scripts/Plugmix` under the ID
 `com.fontlab.python-plugmix`.
@@ -172,6 +173,7 @@ executes the complete suite, retaining the compatibility package coverage gate
 and requiring at least 80% line coverage and 80% branch coverage separately for
 every Extensions and Scripts module. Arguments skip the checker; after a selected
 run, use the full suite before invoking `python3 tests/check_coverage.py coverage.json`.
+The pre-push gate runs the repository's tests and a lint check.
 
 Tests use real App bundle discovery, boot, registry and menus with fake host owners
 and temporary preferences. Reporter behavior tests retain the original assertions
@@ -189,8 +191,9 @@ starts on the tag push. After building the ZIP, its release job waits up to
 the release and rerun that job. Check assets with
 `gh release view <tag> --json assets`.
 
-Dispatch `release.yml` separately to build the compatibility wheel and sdist,
-attach them to the GitHub release and publish them to PyPI.
+Dispatch `.github/workflows/release.yml` separately to build the compatibility
+wheel and sdist, attach them to the GitHub release and publish them to PyPI
+through GitHub trusted publishing.
 
 ## Remaining acceptance
 
@@ -199,8 +202,7 @@ FontLab. Open checks include Reporters palette and View menu synchronization,
 toolbar and Tools > Tool, Window > Panels, startup, teardown, drawing and
 Undo/Redo.
 Removing the retained compatibility package requires a consumer, distribution,
-source-recovery and licence audit. The source/build website remains separately
-maintained under `src_docs`; private Pages publication remains owner-held.
+source-recovery and licence audit.
 
 ## Licence and contribution workflow
 
@@ -211,6 +213,8 @@ separate acceptance gates.
 
 ## Documentation site build
 
+The site is published at [code.fontlab.com/fontlab-python-plugmix](https://code.fontlab.com/fontlab-python-plugmix/).
+
 The locked build uses fly-january 0.4.0 with remote theme assets and the
 FontLab menu and footer.
 Edit `src_docs/md` and `src_docs/mkdocs.yml`, then rebuild `docs/`.
@@ -219,8 +223,7 @@ in `src_docs/requirements.txt` with `--require-hashes`. Run `sh src_docs/build.s
 `python -m unittest discover -s tests_docs -v` with that environment on PATH.
 Every main push builds exact source X, optionally makes a normal docs-only child
 Y, and independently verifies immutable lineage, source identity, source epoch
-and complete tracked/untracked generated parity. No private Pages permission,
-configuration, deployment or automatic publication request is enabled.
+and complete tracked/untracked generated parity.
 Source/generated review, actual Actions, owner installation and native acceptance
 remain separate. Do not change runtime dependencies, startup or recovery pins for
 a site build.

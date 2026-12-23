@@ -6,7 +6,7 @@
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `fontlab-fontlabapp>=1.2.44` | Required by the compatibility package and all bundles. Provides layer selection, writers, painters and owned menus. |
 | `fontlab-fly>=1.3.0` | Supplies the `fly.ap.plugins` imports used by Extensions and Show Reporters. Required by the pack installer. |
-| `fontlab-python-instamix` | Bootstrapped by `install.vfpy` to install the Extensions and action script. |
+| `fontlab-python-instamix>=1.0.21` | Bootstrapped by `install.vfpy` to install the Extensions and action script. |
 | `fontlab-python-pens` | The offline runner installs an owned Pens checkout alongside App. |
 | `hatchling` and `hatch-vcs` | Build package and derive version from git tags.                                                                                 |
 | `pytest` and `pytest-cov`   | Offline tests and line and branch coverage reports. Test extra only.                                                                       |

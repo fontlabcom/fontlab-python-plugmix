@@ -12,4 +12,4 @@ The [App Extensions catalogue](app-menu-scripts.md) lists all 39 reporter bundle
 
 Choose one runtime per FontLab session. Both use `fontlab-plugmix.json`; their startup installers and saved preferences are not interchangeable. Native cross-runtime migration and recovery remain unqualified.
 
-This complete local source/generated website does not publish private Pages. Its configured URL is the future repository identity only. Builds import neither plugin runtime and do not start or drive FontLab.
+The documentation builds without importing either plugin runtime or starting FontLab.

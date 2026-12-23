@@ -75,7 +75,7 @@ With no arguments, the wrapper runs `python3 tests/check_coverage.py coverage.js
 It checks 80% combined coverage for each compatibility module and 80% line and
 branch coverage separately for each Extensions and Scripts module. Arguments
 skip the checker.
-Keep the ordinary installed pre-push gate as a separate requirement.
+The pre-push gate runs the repository's tests and a lint check.
 The recorded installed-hook baseline passed 125 tests with zero changed modules.
 That baseline does not prove the full repository checker passed.
 The later full no-selector `sh test.sh` run on 2026-11-05 at 21:46:13 UTC
@@ -155,7 +155,7 @@ The compatibility package is deliberately retained; removing it requires a compl
 consumer/distribution/licence audit and qualified recovery. This additive
 recovery leaves compatibility consolidation open.
 
-## Issue 233 source/build-only documentation
+## Issue 233 documentation build
 
 The locked site build uses fly-january 0.4.0 with remote theme assets and the
 FontLab menu and footer.
@@ -165,8 +165,8 @@ in `src_docs/requirements.txt` with `--require-hashes`. Run `sh src_docs/build.s
 `python -m unittest discover -s tests_docs -v` with that environment on PATH.
 Every main push builds exact source X, optionally makes a normal docs-only child
 Y, and independently verifies immutable lineage, source identity, source epoch
-and complete tracked/untracked generated parity. No private Pages permission,
-configuration, deployment or automatic publication request is enabled.
+and complete tracked/untracked generated parity. Check the published site
+after deployment.
 Source/generated review, actual Actions, owner installation and native acceptance
 remain separate. Do not change runtime dependencies, startup or recovery pins for
 a site build.

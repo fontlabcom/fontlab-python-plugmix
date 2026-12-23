@@ -14,6 +14,7 @@ cache, `SETUPTOOLS_SCM_PRETEND_VERSION=1.2.44+local` and
 `HATCH_BUILD_NO_HOOKS=1`. The earlier bundle cleanup records 458 tests passed,
 the same skip and a separate passing Scripts branch-coverage run.
 
-This documentation pass checked source and local Git history. Next are released
-App testing, root lock resolution, the full locked docs suite and output parity,
-release artifact checks and live FontLab verification on macOS and Windows.
+This documentation pass checked source, local Git history, the Instamix minimum
+and the trusted publishing workflow. Next are released App testing, root lock
+resolution, the full locked docs suite and output parity, the published site
+check, release artifact checks and live FontLab verification on macOS and Windows.
