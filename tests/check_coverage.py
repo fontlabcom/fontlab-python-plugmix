@@ -24,7 +24,6 @@ def main(path: str) -> int:
     for sources in (
         Path("Extensions").rglob("*.py"),
         Path("Scripts").rglob("*.py"),
-        [Path("initScript-snippet.py")],
     ):
         for source in sorted(sources):
             name = source.as_posix()

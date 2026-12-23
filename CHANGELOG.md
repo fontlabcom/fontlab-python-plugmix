@@ -2,6 +2,10 @@
 this_file: CHANGELOG.md
 ---
 
+## 2026-12-23 — Plugmix cleanup
+
+Clarified bundle descriptions and installation, retired the duplicate startup snippet in favour of App’s Instamix hook, and trimmed the remaining checks.
+
 ## 2026-11-18 — Issue 271 installer source alignment
 
 The generated installer matches the reviewed Instamix 1.0.18 template: it requires

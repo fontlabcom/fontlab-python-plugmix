@@ -31,7 +31,7 @@ Extensions/reporters/NodeIndexes.fontlabreporter/
   "kind": "reporter",
   "version": "1.0.0",
   "entry": "node_indexes:NodeIndexes",
-  "min_app_version": "1.2.9"
+  "min_app_version": "1.2.31"
 }
 ```
 
@@ -74,4 +74,4 @@ The four coordinate filters preserve components, anchors, advance widths and
 native curve types. Tools do not change geometry. Their pages describe scope,
 parameters and interaction limits; native verification remains open.
 
-Canonical lowercase bundle suffixes require App 1.2.31 or newer. Legacy title-case suffixes remain accepted by App. Instamix 1.0.8 provides the qualified safeguard that refuses distinct modified or unowned legacy bundle conflicts. App 1.2.31 wheel/sdist are available from its GitHub release; PyPI publication remains pending an administrative trusted-publisher fix. Plugmix release/deployment and native/Windows migration remain separate qualification steps.
+All 50 bundles require App 1.2.31 or later. Run App’s `install.vfpy` first so Instamix adds the startup hook. See the [catalogue](../src_docs/md/app-menu-scripts.md) for a description of each bundle.

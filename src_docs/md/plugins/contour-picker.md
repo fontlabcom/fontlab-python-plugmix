@@ -4,13 +4,13 @@ this_file: src_docs/md/plugins/contour-picker.md
 
 # Contour Picker
 
-Bundle: `Extensions/tools/ContourPicker.fontlabtool`\
-Stable ID: `contour_picker`
-
 Select an entire local contour with one click. Activate Contour Picker from
 Tools > Tool or the toolbar, then left-click within **12 view pixels** of any
 of its nodes. The contour containing the nearest node replaces the existing
 contour selection. Hold **Shift** to toggle that contour instead.
+
+Bundle: `Extensions/tools/ContourPicker.fontlabtool`\
+Stable ID: `contour_picker`
 
 Both on-curve and off-curve nodes count, on open and closed contours. Equal
 distances prefer the first contour in snapshot order. Components are excluded:

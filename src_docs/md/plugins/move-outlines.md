@@ -4,13 +4,13 @@ this_file: src_docs/md/plugins/move-outlines.md
 
 # Move Outlines
 
-Bundle: `Extensions/filters/MoveOutlines.fontlabfilter`\
-Stable ID: `move_outlines`
-
 Translate drawn outlines while leaving spacing and attachment data in place.
 Open this filter from the Glyph menu, enter **X offset** and **Y offset**, and
 apply it to selected glyphs. For example, X = 10 and Y = 0 moves the outlines
 10 font units right. Check anchors separately if they must follow the drawing.
+
+Bundle: `Extensions/filters/MoveOutlines.fontlabfilter`\
+Stable ID: `move_outlines`
 
 | Parameter       | Default      | Pure API allowed values |
 | --------------- | ------------ | ----------------------- |
@@ -26,10 +26,8 @@ respectively; the pure parameter API accepts the values listed above.
 
 ## Scope and safety
 
-The four coordinate filters require the coordinated App coordinate-writer
-change. Older App versions with the deletion-only Filter writer cannot apply
-them. No released App version has yet been assigned to this requirement; use
-the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.
+The four coordinate filters use App's coordinate writer. Like the rest of the
+pack, they require `fontlab-fontlabapp>=1.2.31`.
 
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll

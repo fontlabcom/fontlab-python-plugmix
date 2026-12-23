@@ -4,6 +4,8 @@ this_file: WORK.md
 
 ## Current state
 
+All 50 bundles have descriptions. Startup tests now run App’s marked hook and check preservation of existing startup code. ./test.sh passed before and after with 458 passes, one missing historical App tag check skipped and 98% coverage. The separate Scripts branch run passed. Native checks remain open.
+
 The fly-january branch includes the owner’s Instamix 1.0.18 installer and the
 0.2.1 site theme at merge `436f29e`. On that source, the strict docs build
 passed and both package runs passed all 459 tests. Of the 24 documentation

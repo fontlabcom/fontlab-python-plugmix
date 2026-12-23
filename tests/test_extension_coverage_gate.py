@@ -10,6 +10,13 @@ import pytest
 from check_coverage import main
 
 
+@pytest.fixture(autouse=True)
+def script_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "Scripts").mkdir()
+    (tmp_path / "Scripts/action.py").write_text("pass\n")
+
+
 @pytest.mark.parametrize(
     "lines, branches, present, result",
     [
@@ -20,13 +27,11 @@ from check_coverage import main
     ],
 )
 def test_bundle_gate_when_evidence_changes_then_enforces_both_rates(
-    tmp_path, monkeypatch, lines, branches, present, result
+    tmp_path, lines, branches, present, result
 ):
-    monkeypatch.chdir(tmp_path)
     source = tmp_path / "Extensions/reporters/Example.fontlabreporter/plugin.py"
     source.parent.mkdir(parents=True)
     source.write_text("pass\n")
-    (tmp_path / "initScript-snippet.py").write_text("pass\n")
     summary = {"num_statements": 10, "covered_lines": lines}
     if present:
         summary.update(num_branches=10, covered_branches=branches)
@@ -36,7 +41,7 @@ def test_bundle_gate_when_evidence_changes_then_enforces_both_rates(
             {
                 "files": {
                     source.relative_to(tmp_path).as_posix(): {"summary": summary},
-                    "initScript-snippet.py": {
+                    "Scripts/action.py": {
                         "summary": {
                             "num_statements": 10,
                             "covered_lines": 10,
@@ -51,8 +56,7 @@ def test_bundle_gate_when_evidence_changes_then_enforces_both_rates(
     assert main(str(report)) == result
 
 
-def test_startup_gate_when_evidence_missing_then_fails(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
+def test_script_gate_when_evidence_missing_then_fails(tmp_path):
     report = tmp_path / "coverage.json"
     report.write_text('{"files": {}}')
     assert main(str(report)) == 1
@@ -62,14 +66,13 @@ def test_startup_gate_when_evidence_missing_then_fails(tmp_path, monkeypatch):
     "rate, present, result", [(80, True, 0), (79, True, 1), (80, False, 1)]
 )
 def test_compatibility_gate_when_evidence_changes_then_retains_original_threshold(
-    tmp_path, monkeypatch, rate, present, result
+    tmp_path, rate, present, result
 ):
-    monkeypatch.chdir(tmp_path)
     source = tmp_path / "src/fontlab_plugmix/example.py"
     source.parent.mkdir(parents=True)
     source.write_text("pass\n")
     records = {
-        "initScript-snippet.py": {
+        "Scripts/action.py": {
             "summary": {
                 "num_statements": 1,
                 "covered_lines": 1,
@@ -89,13 +92,12 @@ def test_compatibility_gate_when_evidence_changes_then_retains_original_threshol
 
 def test_coverage_cli_when_valid_then_returns_zero(tmp_path, monkeypatch):
     script = Path(__file__).with_name("check_coverage.py")
-    monkeypatch.chdir(tmp_path)
     report = tmp_path / "coverage.json"
     report.write_text(
         json.dumps(
             {
                 "files": {
-                    "initScript-snippet.py": {
+                    "Scripts/action.py": {
                         "summary": {
                             "num_statements": 0,
                             "covered_lines": 0,
@@ -114,16 +116,15 @@ def test_coverage_cli_when_valid_then_returns_zero(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("lines, branches, result", [(8, 8, 0), (7, 10, 1), (10, 7, 1)])
-def test_startup_gate_when_coverage_changes_then_enforces_each_threshold(
-    tmp_path, monkeypatch, lines, branches, result
+def test_script_gate_when_coverage_changes_then_enforces_each_threshold(
+    tmp_path, lines, branches, result
 ):
-    monkeypatch.chdir(tmp_path)
     report = tmp_path / "coverage.json"
     report.write_text(
         json.dumps(
             {
                 "files": {
-                    "initScript-snippet.py": {
+                    "Scripts/action.py": {
                         "summary": {
                             "num_statements": 10,
                             "covered_lines": lines,

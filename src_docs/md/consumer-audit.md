@@ -6,6 +6,10 @@ this_file: src_docs/md/consumer-audit.md
 
 This page records who uses the compatibility package, its entry-point groups and the deprecated shim, as found in the maintained repositories on `origin/main` (2026-11-11). It is evidence for a removal decision, not the decision. Generated `docs/`, CHANGELOG, WORK, PLAN, TODO and lock-file noise are excluded. Import forms inside this package were counted per file, not classified one by one.
 
+For current setups, see [installation](installation.md). App’s installer now
+manages startup and the bundles use Fly. The snippet and import paths below
+describe the audit date.
+
 ## Packages, groups and hooks
 
 | Item                     | Value                                                                                                                                                                                                                                                                            | Evidence                                                   |

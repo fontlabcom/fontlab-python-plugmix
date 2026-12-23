@@ -4,7 +4,8 @@ this_file: src_docs/md/app-menu-scripts.md
 
 # App Extensions catalogue
 
-All 39 reporter bundles below live in `Extensions/reporters/`. Each has its own
+Use these 39 reporters to inspect glyphs without changing their outlines.
+Their bundles live in `Extensions/reporters/`. Each has its own
 `plugin.json` and Python source; no package install or individual launcher is
 needed for a bundle. Bundles and the action require `fontlab-fly>=1.3.0`
 and its providers; their API imports use `fly.ap`, preserving canonical App identity. App's `fontlabapp.plugins` core owns discovery, painter
@@ -61,22 +62,22 @@ runtimes' startup paths. See [installation](installation.md) for setup.
 
 ## Other Extensions
 
-The same pack supplies `Extensions/filters/DeleteSmallPaths.fontlabfilter`,
-`Extensions/general/ZoomToSelection.fontlabgeneral`,
-`Extensions/palettes/StepAndRepeat.fontlabpalette` and
-`Extensions/tools/SmartSelect.fontlabtool`, each with a `plugin.json` manifest.
-These provide Delete Small Paths, Zoom to Selection, Step and Repeat and Smart
-Select respectively. App owns their host operations; filters and palettes use
+- `DeleteSmallPaths.fontlabfilter` removes small closed contours by area or size.
+- `ZoomToSelection.fontlabgeneral` fits the selected nodes in the Glyph window.
+- `StepAndRepeat.fontlabpalette` copies selected contours at regular horizontal and vertical offsets.
+- `SmartSelect.fontlabtool` selects whole contours when you drag a rectangle over their nodes.
+
+App owns their host operations; filters and palettes use
 its guarded writer APIs. Native Undo/Redo and saved/reopened behavior remain
 unverified for this installed tuple.
 
 ## New filters and tools
 
-- [Round Outline to Grid](plugins/round-outline-to-grid.md) snaps own outline nodes to a grid.
+- [Round Outline to Grid](plugins/round-outline-to-grid.md) snaps the glyph’s outline nodes to a grid.
 - [Move Outlines](plugins/move-outlines.md) translates outlines without changing advance widths.
 - [Scale Outlines](plugins/scale-outlines.md) scales outlines about a chosen pivot.
-- [Slant Outlines](plugins/slant-outlines.md) applies geometric shear.
-- [Measurement Ruler](plugins/measurement-ruler.md) measures a dragged span.
+- [Slant Outlines](plugins/slant-outlines.md) slants outlines around a chosen height.
+- [Measurement Ruler](plugins/measurement-ruler.md) shows the distance between two points as you drag.
 - [Node Probe](plugins/node-probe.md) inspects nearby outline nodes.
 - [Contour Picker](plugins/contour-picker.md) selects a contour by a nearby node.
 

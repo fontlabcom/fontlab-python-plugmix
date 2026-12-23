@@ -10,9 +10,7 @@ Its code, tests, dependencies and legal attribution are retained.
 
 For this runtime, install the package and `fontlab-fontlabapp` in FontLab's
 Python 3.11 environment and explicitly call `fontlab_plugmix.install()` once per
-session. The optional `initScript-snippet.py` now targets App through
-`fly.ap.plugins.install()` and must not be combined with the compatibility
-installer. Use native MeVisLab PythonQt inside FontLab, without another Qt
+session. Keep App’s startup hook disabled in that session. Use native MeVisLab PythonQt inside FontLab, without another Qt
 binding. Native per-canvas painters are preferred, with App's `EditorPainters`
 fallback on older builds.
 

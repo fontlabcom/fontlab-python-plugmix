@@ -4,10 +4,9 @@ this_file: README.md
 
 # fontlab-python-plugmix
 
-Reference Extensions pack for App's `fontlabapp.plugins` core: 50 plugins: 39 reporters,
-five filters, four tools, one palette and one General plugin. Concrete plugins live
-in `Extensions/`; the core owns discovery, preferences, callbacks and native UI.
-The separate `fontlab_plugmix` compatibility package remains intact.
+Plugmix adds 50 plugins to FontLab 9.1 or later. Inspect glyphs with 39 reporters,
+edit outlines with five filters, and measure or select shapes with four tools.
+You also get the Step and Repeat palette and the Zoom to Selection command.
 
 The pack ships as `fontlab-python-plugmix-extensions.zip`, built by
 `python tools/build_pack.py [OUT_DIR]` (Extensions, `Scripts/Plugmix`, this README).
@@ -15,24 +14,19 @@ The wheel is the compatibility package only and contains no Extensions.
 
 ## Extensions and action scripts
 
-Install `fontlab-fontlabapp>=1.2.31` and `fontlab-fly>=1.3.0` with its canonical providers in FontLab's Python
-3.11 arm64 environment before using the bundles, action or startup snippet.
-Their API imports use `fly.ap`; Fly preserves App module and class identity.
-The pack installer declares and requests Fly >=1.3.0 alongside App; hand-copy
-installation must prepare those packages first. The legacy compatibility library
-keeps its App-only dependency.
+Run App's `install.vfpy` in FontLab first. It records the App version and uses
+Instamix to add the startup hook that discovers bundles. Run it again after
+updating App. All 50 bundles require `fontlab-fontlabapp>=1.2.31`.
 
-See [Extensions/README.md](Extensions/README.md) for the bundle layout and manifest.
-Open `install.vfpy` in FontLab (or copy the Extensions contents into the FontLab
-user-data `Extensions/` folder by hand). The file is a short stub that hands the
-work to
-[fontlab-instamix](https://github.com/fontlabcom/fontlab-python-instamix); if
-instamix is not installed yet, the stub installs it from PyPI first. Instamix
-links the 50 bundles into `Extensions/<kind>/`, installs `Scripts/Plugmix` and
-records the install under the extension id `com.fontlab.python-plugmix`.
-Run App's `install.vfpy` first, and run it again after updating App: it records
-the App version FontLab reports, all bundles need the plugin core first released in 1.2.9. Four of the five filters (Scale Outlines, Move Outlines, Round Outline To Grid, Slant Outlines) need the coordinate writer first released in 1.2.10; the canonical lowercase pack requires App 1.2.31 or newer. An older recorded version rejects bundles above its declared minimum. App's startup hook discovers the bundles. Each bundle is self-contained Python source
-with a `plugin.json`; it needs no package install or reporter launcher.
+From a source checkout, open Plugmix's `install.vfpy` in FontLab. It bootstraps
+[Instamix](https://github.com/fontlabcom/fontlab-python-instamix) if needed,
+requests App and `fontlab-fly>=1.3.0`, links the bundles into `Extensions/<kind>/`
+and installs `Scripts/Plugmix` under the ID `com.fontlab.python-plugmix`.
+
+For the ZIP, install Fly and its providers in FontLab's Python 3.11 environment
+and copy the `Extensions` and `Scripts` folders into FontLab's user-data folder,
+preserving their layout. See [Extensions/README.md](Extensions/README.md)
+for the bundle layout and manifest.
 
 Use the Reporters palette or View > Reporters to enable reporters. The only
 remaining script, `Scripts/Plugmix/Show Reporters.py`, opens that palette. Reporters
@@ -41,8 +35,8 @@ Rings retains its 5, 8 or 12 handle-size API, with the default of 8.
 
 App and the retained compatibility runtime both use `fontlab-plugmix.json`.
 Choose one runtime per FontLab session; do not combine their startup installers.
-Cross-runtime preference migration remains unqualified. The installer adds no
-packages and does not edit FontLab's startup file.
+Cross-runtime preference migration remains unqualified. Plugmix's installer
+leaves startup to App and does not install the compatibility package.
 
 ## Retained compatibility package
 
@@ -52,9 +46,8 @@ Its code, tests, dependencies and legal attribution are retained.
 
 For this runtime, install the package and `fontlab-fontlabapp>=1.2.31` in FontLab's
 Python 3.11 environment and explicitly call `fontlab_plugmix.install()` once per
-session. The optional `initScript-snippet.py` now starts App through
-`fly.ap.plugins.install()`; use it only with the App runtime. Use native MeVisLab
-PythonQt inside FontLab, without another Qt binding. Native per-canvas painters
+session. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
+Native per-canvas painters
 are preferred, with App's `EditorPainters` fallback on older builds.
 
 The compatibility View menu has 19 `Plugmix: Show …` actions and Zoom to Selection.
@@ -169,7 +162,7 @@ without installing Fly's full provider cohort. Set `PLUGMIX_PENS_SOURCE` or
 `PLUGMIX_FLY_SOURCE` to select different owned checkouts. The no-selector run
 executes the complete suite, retaining the compatibility package coverage gate
 and requiring at least 80% line coverage and 80% branch coverage separately for
-every Extensions and Scripts module and the startup snippet. Arguments skip the checker; after a selected
+every Extensions and Scripts module. Arguments skip the checker; after a selected
 run, use the full suite before invoking `python3 tests/check_coverage.py coverage.json`.
 
 Tests use real App bundle discovery, boot, registry and menus with fake host owners

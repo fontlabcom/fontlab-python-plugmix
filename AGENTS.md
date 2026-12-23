@@ -26,19 +26,20 @@ wheel/sdist, curated Extensions ZIP and startup/helper acceptance separate.
 
 ## Live font testing in FontLab (owner instruction, 2026-11-10)
 
-Test, verify and edit in the font that is open in FontLab 9. Don't hold back
+Under workspace D44, test, verify and edit in the font that is open in FontLab 9. Don't hold back
 because the owner might be working on it. Just work in it. If no font is open,
 open a VFJ from `~/Desktop` first (File > Open, or `fontlab.flPackage(path)`
 and `flWorkspace.instance().addPackage`). Those VFJs are for agents. Add glyphs,
 kerning pairs, elements, contours, masters or anything else the test needs,
 and save the files when that helps. This replaces older rules that required an
 empty FontLab session or forbade editing open fonts. `fl-native.sh --mutating`
-now runs with fonts open (`FL_REQUIRE_EMPTY=1` restores the old check). The
+now runs with fonts open (`FL_REQUIRE_EMPTY=1` restores the old check).
+FontLab preferences, Output folders and global update queues stay untouched. The
 serialized lock still applies: one native run at a time. Don't quit or restart
 FontLab, and don't close fonts from Python, because that has crashed the host.
 
-The recovered `Scripts/` entry points use App `fontlabapp.plugmix`: 39 reporter
-launchers and one menu installer. The retained `fontlab_plugmix` compatibility
+The Show Reporters action uses App through `fly.ap.plugins`.
+The retained `fontlab_plugmix` compatibility
 package separately provides 19 reporters, a Filter, a Palette, a Tool and a
 General plugin. Keep these runtime and entry-point groups distinct; both use
 the Plugmix preference filename and must not be installed together in one session. Keep geometry and metrics capture in `snapshot.py`, painter
@@ -89,7 +90,7 @@ Confirm stale, empty or unknown graph results against the actual source.
 
 Run the exact repository checks. Keep the unchanged 80% coverage gate for each
 complete changed production module where the milestone gate applies.
-Measure all forty recovered `Scripts` modules separately with branch coverage
+Measure all `Scripts` modules separately with branch coverage
 and the unchanged 80% combined gate; the old package/hook selectors cover only
 `src`. Run all tests with `--cov=Scripts --cov-branch` after the full no-selector
 recipe. Keep actual App registration/persistence/menu and rollback tests; source
@@ -144,8 +145,7 @@ pass. Retain genuine action scripts. Four additional action scripts are optional
 
 Issue 211's nine native probes and four minor fixes remain follow-up work.
 The README's dated native observations do not close those integrated checks.
-The recovered App-based launchers retain their original product bytes. The
-compatibility package is deliberately retained; removing it requires a complete
+The compatibility package is deliberately retained; removing it requires a complete
 consumer/distribution/licence audit and qualified recovery. This additive
 recovery does not finish consolidation or implement the future framework.
 
@@ -173,8 +173,7 @@ After each important round, independently verify the result, refresh the actual 
 - Plan with `superpowers:subagent-driven-development`: one fresh implementer per task, a separate read-only reviewer, then the controller runs the gates and commits.
 - Send bulk, well-specified work to Codex via the `codex-delegate` skill (`node ~/.agents/skills/codex-delegate/scripts/relay.mjs --brief BRIEF --cd WORKTREE`, in the background). Use `claude-delegate` or `cursor-delegate` for second opinions or independent lanes. Delegates never commit, push or tag.
 - Work in a fresh worktree of `origin/main` on the workspace data volume; never pull, switch or reset the owner checkout. Merge `origin/main` again before pushing, keep both sides' CHANGELOG/PLAN/TODO entries, rerun the full suite, lint and graph change analysis, push through the pre-push hook where one is installed (never force), verify the remote SHA and the CI run where a workflow is configured. Held private Pages operations (workspace D41) stay held.
-- Release: tag the next semver above the latest tag and publish a GitHub release. Install released, gated packages into `~/Library/Application Support/FontLab/FontLab 9/` and test live in FontLab 9. This owner route (Issue 250) supersedes, for released packages only, every older line in this guide that forbids installing into the FontLab user folder or its site-packages, owner-managed editable installs, or starting FontLab for a live test (the owner's canonical editable checkouts themselves stay owner-managed): record the previous installed distribution first so it can be restored, and never touch FontLab preferences (owner fonts and documents: see live font editing below); native work goes through the workspace `verification/issue-104/fl-native.sh` gate.
+- Release: tag the next semver above the latest tag and publish a GitHub release. Install released, gated packages into `~/Library/Application Support/FontLab/FontLab 9/` and test live in FontLab 9. This owner route (Issue 250) supersedes, for released packages only, every older line in this guide that forbids installing into the FontLab user folder or its site-packages, owner-managed editable installs, or starting FontLab for a live test (the owner's canonical editable checkouts themselves stay owner-managed): record the previous installed distribution first so it can be restored, and never touch FontLab preferences (owner fonts and documents: see Live font testing above); native work goes through the workspace `verification/issue-104/fl-native.sh` gate.
 - Documents: CHANGELOG holds verified completed work; TODO only open or to-verify items; PLAN the major remaining changes; WORK.md the current round only (older WORK bytes are archived on the owner's workspace data volume, not public).
 - Native defects: issues at github.com/fontlab/fl; fixes as pull requests to fontlab/Proteus, fontlab/FontGate or fontlab/pyfontgate. Never commit to the local C++ snapshot.
 - Older "work directly" or "no delegation" lines in this guide are superseded by this section (Issue 250).
-- Live font editing (owner, 2026-11-10; workspace D44): test, verify and edit the font open in FontLab 9, and do not stop because the owner might be working in it. Open a VFJ from `~/Desktop` first (those files are for agents), then add glyphs, kerning pairs, elements, contours, masters or whatever the test needs, and save them freely. This supersedes, for live testing, every older line here that forbids mutating owner fonts or documents or requires owned fixtures only. FontLab preferences, Output folders and global update queues stay untouched. Keep the serialized host lock (`fl-native.sh`, one native run at a time; `--mutating` now allows open fonts); do not quit or restart FontLab and do not close fonts from Python, which has crashed the host.

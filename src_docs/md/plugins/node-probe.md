@@ -4,13 +4,13 @@ this_file: src_docs/md/plugins/node-probe.md
 
 # Node Probe
 
-Bundle: `Extensions/tools/NodeProbe.fontlabtool`\
-Stable ID: `node_probe`
-
 Inspect node placement without changing selection. Activate Node Probe from
 Tools > Tool or the toolbar and hover within **12 view pixels** of a node.
 The nearest node receives a ring and a label with its coordinates rounded to
 two decimals, its on-curve/off-curve status and its indexed provenance.
+
+Bundle: `Extensions/tools/NodeProbe.fontlabtool`\
+Stable ID: `node_probe`
 
 Local labels include contour and node indices (`local 0:2`, for example).
 Component labels also include the component index and base name. Indices start

@@ -4,27 +4,20 @@ this_file: src_docs/md/installation.md
 
 # Installation and startup
 
+Install the Extensions pack to use all 50 plugins in FontLab 9.1 or later.
+Choose the separate compatibility package only if you need the older runtime.
+
 ## App Extensions
 
-Install the reviewed `fontlab-fontlabapp` package in FontLab's Python 3.11 arm64
-environment using App's `install.vfpy`. Install `fontlab-fly>=1.3.0` and its
-providers before using this pack's bundles, action or optional startup snippet.
-The pack's `install.vfpy` requests Fly >=1.3.0 and App from its consumer dependency
-table. Manual copying requires preparing these dependencies separately; the
-legacy compatibility library keeps its App-only dependency. App's installer adds its marked startup
-block to `initScript.py`, preserving existing contents; the block calls
-App's core at launch. The optional `initScript-snippet.py` uses
-`from fly.ap.plugins import install` followed by `install()` to reach the same
-canonical App installer; it does not edit the startup file itself. The App core discovers the user-data
-folder from `fontlab.flPreferences().dataPathDefault` and scans its `Extensions/`
-folder. Use FontLab's reported folder rather than assuming a platform path.
-
-Copy the contents of this repository's `Extensions/` into that folder, preserving
-`reporters`, `filters`, `general`, `palettes` and `tools` and their bundle folders.
-The pack contains 50 bundles: 39 reporters, five filters, four tools, one palette
-and one General plugin. Each bundle
-includes `plugin.json` and Python source; the bundles need no package install.
-Restart FontLab for startup discovery and after changing bundle source.
+1. Run App's `install.vfpy` first. Use `fontlab-fontlabapp>=1.2.31`. Instamix adds
+   App's marked startup block to `initScript.py` and preserves existing contents.
+   Run App's installer again after updating App to refresh the recorded version.
+2. From a source checkout, open Plugmix's `install.vfpy` in FontLab to install
+   the bundles and the Show Reporters action. It requests App and
+   `fontlab-fly>=1.3.0`. If using the ZIP instead, install Fly and its providers
+   in FontLab's Python 3.11 environment and copy the `Extensions` and `Scripts`
+   folders into the user-data folder reported by `fontlab.flPreferences().dataPathDefault`.
+3. Restart FontLab for startup discovery and after changing bundle source.
 
 Open the Reporters palette from Window > Panels, or run the optional
 `Scripts/Plugmix/Show Reporters.py` action. Enable reporters in that palette or
@@ -43,10 +36,8 @@ acceptance checks; these instructions do not claim those checks have passed.
 
 ## Coordinate-filter App requirement
 
-The four coordinate filters require the coordinated App coordinate-writer
-change. Older App versions with the deletion-only Filter writer cannot apply
-them. No released App version has yet been assigned to this requirement; use
-the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.
+The four coordinate filters use App's coordinate writer. Like the rest of the
+pack, they require `fontlab-fontlabapp>=1.2.31`.
 
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll
@@ -57,10 +48,7 @@ back completed writes. Native Undo/Redo recovery remains unverified.
 From an authorized checkout, install the compatibility package and its App dependency in the owner-managed FontLab Python 3.11 arm64 environment. In an isolated ordinary development environment, the package can be installed with `uv pip install .` once the required App distribution is available. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
 
 Start the retained compatibility runtime explicitly with
-`fontlab_plugmix.install()` once per session. The optional
-`initScript-snippet.py` now targets App through `fly.ap.plugins.install()` and
-must not be combined with that legacy installer. No documentation build
-installs into FontLab's user folder.
+`fontlab_plugmix.install()` once per session. Keep App’s startup hook disabled in that session.
 
 ## Runtime and preference ownership
 

@@ -4,13 +4,13 @@ this_file: src_docs/md/plugins/slant-outlines.md
 
 # Slant Outlines
 
-Bundle: `Extensions/filters/SlantOutlines.fontlabfilter`\
-Stable ID: `slant_outlines`
-
 Apply a geometric shear to drawn outlines. Open this filter from the Glyph
 menu, set **Rightward angle (degrees)** and **Pivot Y**, then apply it to selected glyphs. An angle
 of 10° with Pivot Y = 0 leans points above the baseline to the right while
 keeping baseline points fixed. This is geometric slant, not optical correction.
+
+Bundle: `Extensions/filters/SlantOutlines.fontlabfilter`\
+Stable ID: `slant_outlines`
 
 | Parameter                           | Default      | Pure API allowed values |
 | ----------------------------------- | ------------ | ----------------------- |
@@ -28,10 +28,8 @@ respectively; the pure parameter API accepts the values listed above.
 
 ## Scope and safety
 
-The four coordinate filters require the coordinated App coordinate-writer
-change. Older App versions with the deletion-only Filter writer cannot apply
-them. No released App version has yet been assigned to this requirement; use
-the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.
+The four coordinate filters use App's coordinate writer. Like the rest of the
+pack, they require `fontlab-fontlabapp>=1.2.31`.
 
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll

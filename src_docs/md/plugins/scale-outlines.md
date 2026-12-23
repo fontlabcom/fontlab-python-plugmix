@@ -4,13 +4,13 @@ this_file: src_docs/md/plugins/scale-outlines.md
 
 # Scale Outlines
 
-Bundle: `Extensions/filters/ScaleOutlines.fontlabfilter`\
-Stable ID: `scale_outlines`
-
 Resize drawn outlines about a fixed pivot. Open this filter from the Glyph
 menu, set horizontal and vertical percentages and the pivot, and apply it to
 selected glyphs. X = 90 and Y = 100 narrows outlines to 90% without changing
 height. With the default pivot, the glyph origin stays fixed.
+
+Bundle: `Extensions/filters/ScaleOutlines.fontlabfilter`\
+Stable ID: `scale_outlines`
 
 | Parameter                 | Default      | Pure API allowed values |
 | ------------------------- | ------------ | ----------------------- |
@@ -29,10 +29,8 @@ respectively; the pure parameter API accepts the values listed above.
 
 ## Scope and safety
 
-The four coordinate filters require the coordinated App coordinate-writer
-change. Older App versions with the deletion-only Filter writer cannot apply
-them. No released App version has yet been assigned to this requirement; use
-the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.
+The four coordinate filters use App's coordinate writer. Like the rest of the
+pack, they require `fontlab-fontlabapp>=1.2.31`.
 
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll

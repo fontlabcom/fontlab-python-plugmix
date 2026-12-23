@@ -4,12 +4,12 @@ this_file: src_docs/md/plugins/measurement-ruler.md
 
 # Measurement Ruler
 
-Bundle: `Extensions/tools/MeasurementRuler.fontlabtool`\
-Stable ID: `measurement_ruler`
-
 Measure an arbitrary span without selecting nodes. Activate Measurement Ruler
 from Tools > Tool or the toolbar, then drag with the left mouse button from
 one point to another. Release to retain the ruler; a new drag replaces it.
+
+Bundle: `Extensions/tools/MeasurementRuler.fontlabtool`\
+Stable ID: `measurement_ruler`
 
 - Hold **Shift** while dragging or releasing to constrain the endpoint to the
   nearest horizontal or vertical axis. Equal X/Y distances choose horizontal.

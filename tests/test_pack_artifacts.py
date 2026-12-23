@@ -247,13 +247,13 @@ def test_sdist_when_built_then_omits_operational_and_compiled_payload_but_keeps_
         }
         assert not any(path == ".omc" or path.startswith(".omc/") for path in members)
         assert "install.vfpyc" not in members
+        assert "initScript-snippet.py" not in members
         for path in (
             "src/fontlab_plugmix/__init__.py",
             "README.md",
             "LICENSE",
             "NOTICE",
             "install.vfpy",
-            "initScript-snippet.py",
             "pyproject.toml",
             "test.sh",
             "Extensions/reporters/NodeCount.fontlabreporter/plugin.json",

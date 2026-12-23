@@ -2,20 +2,18 @@
 this_file: TODO.md
 ---
 
-- [ ] Fix reporter, filter and palette defects in the shared App core and affected Fly/Extensions consumers, with focused callback checks.
-- [ ] Confirm independent installer review and normal hook results for the shipped lowercase pack and generated installer revisions (Issues 256 and 271).
-- [ ] Verify the released App/Fly/provider versions, installed origins, RECORD files and each installer completion before native qualification.
-- [ ] Confirm with the App owner whether the exact 1.2.31 PyPI release is still required. If so, verify its publisher configuration and published files.
-- [ ] Verify App-first installation and lowercase migration on macOS and Windows, including all 50 bundles, protection of owner files, one filter history row, Undo/Redo, owner-checked restart persistence and uninstall.
-- [ ] Qualify all 17 native rows on the admitted installed tuple, including GUI controls in both themes, whole-font history, saved reopen and typing latency. Exercise the compatibility runtime separately.
-- [ ] Verify Extensions discovery and marked-hook install/removal, Reporters palette and View synchronization, toolbar and Tools registration, and Window > Panels show/close lifetime.
-- [ ] Verify all reporter drawing modes, callback failure containment and teardown. Check App-based script activation and rendering on the recovered tuple.
-- [ ] Run Step and Repeat from a real Glyph window with the actual active-glyph lookup (owner-run).
-- [ ] Verify Round Outline to Grid, Move Outlines, Scale Outlines and Slant Outlines dialogs, current-master scope, unsafe-shape refusal, one Undo/Redo step and saved/reopened outlines.
-- [ ] Verify Measurement Ruler drag, Shift constraint, Escape, secondary release, glyph switching and teardown.
-- [ ] Verify Node Probe local/component labels and its 12-pixel hit radius at multiple zoom levels.
-- [ ] Verify Contour Picker whole-contour selection and Shift toggling on open, cubic and quadratic outlines with components unchanged.
-- [ ] Complete Issue 211's nine native probes and verify the four minor fixes on the integrated tuple.
-- [ ] Search outside the workspace for compatibility package and shim consumers, or complete a deprecation period. Verify replacement coverage, recovery, attribution and owner attachments before any removal.
-- [ ] Run the complete package suite and coverage gates in CI once the owner supplies read-only access to the App and Pens sources.
-- [ ] Verify the full locked docs suite, the 0.2.1 wheel assertion and generated-output parity on the merged main SHA.
+- [ ] Reproduce reporter, filter and palette defects in App callbacks. Test each fix through Fly and the affected bundles.
+- [ ] Check installed App, Fly and provider versions, import paths, RECORD files and installer results.
+- [ ] On macOS and Windows, install App first. Check migration to all 50 lowercase bundles, owner file protection, restart persistence with the owner and uninstall.
+- [ ] Run all 17 native checks with the installed packages. Test both themes, whole-font history, saved files after reopening and typing latency. Test the compatibility package separately.
+- [ ] Check startup hook installation and removal, discovery, Reporters palette and View menu sync, toolbar and Tools menu entries, and panel opening and closing.
+- [ ] Check Show Reporters, drawing in every reporter mode, callback failures and teardown in FontLab.
+- [ ] Have the owner run Step and Repeat in a Glyph window and check active glyph selection, copies and Undo.
+- [ ] Test Round Outline to Grid, Move Outlines, Scale Outlines and Slant Outlines dialogs. Check current-master scope, unsafe outlines, a single history row, Undo/Redo and saved outlines after reopening.
+- [ ] Test Measurement Ruler drags, Shift, Escape, secondary release, glyph switches and teardown.
+- [ ] Check Node Probe labels on local and component nodes and its 12-pixel radius at several zoom levels.
+- [ ] Test Contour Picker selection and Shift toggling on open, cubic and quadratic contours. Check that components stay unchanged.
+- [ ] Run the nine Issue 211 native probes and verify the four fixes together.
+- [ ] Before retiring the compatibility package or shim, check external users or allow a deprecation period. Verify replacements, recovery, attribution and attached owner work.
+- [ ] Run the full suite and coverage checks in CI once App and Pens sources are available there.
+- [ ] Run the locked docs suite on main and compare generated pages with the build output.

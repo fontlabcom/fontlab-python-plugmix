@@ -4,13 +4,13 @@ this_file: src_docs/md/plugins/round-outline-to-grid.md
 
 # Round Outline to Grid
 
-Bundle: `Extensions/filters/RoundOutlineToGrid.fontlabfilter`\
-Stable ID: `round_outline_to_grid`
-
 Round fractional outline coordinates to a regular grid before checking point
 alignment. Open this filter from the Glyph menu, set **Grid spacing**, and apply it to
 the selected glyphs. A grid of 1 rounds to whole font units; 0.5 gives half-unit
 positions. Review curves afterwards: rounding handles can alter their shape.
+
+Bundle: `Extensions/filters/RoundOutlineToGrid.fontlabfilter`\
+Stable ID: `round_outline_to_grid`
 
 | Parameter             | Default     | Pure API allowed values |
 | --------------------- | ----------- | ----------------------- |
@@ -29,10 +29,8 @@ a value rounded to zero fails validation.
 
 ## Scope and safety
 
-The four coordinate filters require the coordinated App coordinate-writer
-change. Older App versions with the deletion-only Filter writer cannot apply
-them. No released App version has yet been assigned to this requirement; use
-the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.
+The four coordinate filters use App's coordinate writer. Like the rest of the
+pack, they require `fontlab-fontlabapp>=1.2.31`.
 
 A partial native write follows App's existing `PartialWriteError` recovery:
 use **Edit > Undo** as directed by the error. It does not automatically roll

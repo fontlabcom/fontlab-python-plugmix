@@ -2,7 +2,6 @@
 """Public bundles keep canonical App identity through the Fly namespace."""
 
 import ast
-import logging
 import os
 import runpy
 import subprocess
@@ -29,9 +28,10 @@ def test_public_consumers_when_parsed_then_use_fly_without_direct_app_imports():
 
 @pytest.mark.parametrize("fails", [False, True])
 def test_startup_when_run_then_calls_app_once_and_contains_failure(
-    monkeypatch, capsys, fails
+    tmp_path, monkeypatch, capsys, fails
 ):
     from fly.ap import plugins
+    from fontlabapp.plugins.startup import update_startup
 
     from fontlab_plugmix import boot as legacy_boot
 
@@ -44,10 +44,12 @@ def test_startup_when_run_then_calls_app_once_and_contains_failure(
 
     monkeypatch.setattr(plugins, "install", install)
     monkeypatch.setattr(legacy_boot, "install", lambda: pytest.fail("legacy startup"))
-    runpy.run_path(str(ROOT / "initScript-snippet.py"))
+    assert update_startup(tmp_path)
+    assert not update_startup(tmp_path)
+    runpy.run_path(str(tmp_path / "initScript.py"))
     assert calls == ["App"]
     assert capsys.readouterr().out == (
-        "Plugmix startup: startup fixture\n" if fails else ""
+        "FontLab plugins startup: startup fixture\n" if fails else ""
     )
 
 
@@ -122,30 +124,28 @@ assert not {'fontlab', 'PythonQt'} & sys.modules.keys()
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-@pytest.mark.parametrize("debug", [False, True])
+@pytest.mark.parametrize("newline", [b"\n", b"\r\n"])
 @pytest.mark.parametrize("fails", [False, True])
-def test_startup_when_debug_configured_then_preserves_stdout_and_exception(
-    monkeypatch, capsys, caplog, debug, fails
+def test_app_hook_when_removed_then_preserves_user_script(
+    tmp_path, monkeypatch, capsys, newline, fails
 ):
+    from fontlabapp.plugins.startup import update_startup
     from fly.ap import plugins
-
-    failure = RuntimeError("startup debug fixture")
 
     def install():
         if fails:
-            raise failure
+            raise RuntimeError("startup fixture")
 
     monkeypatch.setattr(plugins, "install", install)
-    caplog.set_level(logging.DEBUG if debug else logging.WARNING, logger="<run_path>")
-    scope = runpy.run_path(str(ROOT / "initScript-snippet.py"))
-    assert scope["install"] is install
+    script = tmp_path / "initScript.py"
+    original = b"print('user')" + newline
+    script.write_bytes(original)
+    assert update_startup(tmp_path)
+    runpy.run_path(str(script))
     captured = capsys.readouterr()
-    assert captured.out == ("Plugmix startup: startup debug fixture\n" if fails else "")
+    assert captured.out == "user\n" + (
+        "FontLab plugins startup: startup fixture\n" if fails else ""
+    )
     assert captured.err == ""
-    records = [record for record in caplog.records if record.name == "<run_path>"]
-    assert len(records) == int(debug and fails)
-    if records:
-        assert records[0].levelno == logging.DEBUG
-        assert records[0].exc_info[0] is RuntimeError
-        assert records[0].exc_info[1] is failure
-        assert records[0].exc_info[2] is not None
+    assert update_startup(tmp_path, remove=True)
+    assert script.read_bytes() == original
