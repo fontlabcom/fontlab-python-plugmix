@@ -8,9 +8,10 @@ Plugmix adds 50 plugins to FontLab 9.1 or later. Inspect glyphs with 39 reporter
 edit outlines with five filters, and measure or select shapes with four tools.
 You also get the Step and Repeat palette and the Zoom to Selection command.
 
-The pack ships as `fontlab-python-plugmix-extensions.zip`, built by
-`python tools/build_pack.py [OUT_DIR]` (Extensions, `Scripts/Plugmix`, this README).
-The wheel is the compatibility package only and contains no Extensions.
+Run `python3 tools/build_pack.py` to build
+`dist/fontlab-python-plugmix-extensions.zip`. Pass an output directory as the
+first argument to change `dist`. The ZIP includes `Extensions`, `Scripts/Plugmix`,
+this README, `LICENSE` and `NOTICE`. The wheel ships the compatibility runtime.
 
 ## Extensions and action scripts
 
@@ -20,18 +21,22 @@ updating App. All 50 bundles require `fontlab-fontlabapp>=1.2.44`.
 
 From a source checkout, open Plugmix's `install.vfpy` in FontLab. It bootstraps
 [Instamix](https://github.com/fontlabcom/fontlab-python-instamix) if needed,
-requests App and `fontlab-fly>=1.3.0`, links the bundles into `Extensions/<kind>/`
-and installs `Scripts/Plugmix` under the ID `com.fontlab.python-plugmix`.
+requests `fontlab-fontlabapp>=1.2.44` and `fontlab-fly>=1.3.0`, links the bundles
+into `Extensions/<kind>/` and installs `Scripts/Plugmix` under the ID
+`com.fontlab.python-plugmix`.
 
-For the ZIP, install Fly and its providers in FontLab's Python 3.11 environment
-and copy the `Extensions` and `Scripts` folders into FontLab's user-data folder,
+For the ZIP, install Fly 1.3.0 or later and its providers in FontLab's Python
+3.11 environment. Copy `Extensions` and `Scripts` into FontLab's user-data folder,
 preserving their layout. See [Extensions/README.md](Extensions/README.md)
 for the bundle layout and manifest.
 
-Use the Reporters palette or View > Reporters to enable reporters. The only
-remaining script, `Scripts/Plugmix/Show Reporters.py`, opens that palette. Reporters
-do not edit font geometry; enabling one persists its stable ID. Duplicate Anchor
-Rings retains its 5, 8 or 12 handle-size API, with the default of 8.
+After installation, restart FontLab to discover the bundles. Enable reporters
+from the Reporters palette or View > Reporters. The optional
+`Scripts/Plugmix/Show Reporters.py` action opens the palette. Reporters inspect
+the layer shown for each glyph in text without editing it. Enabled choices
+persist by stable ID.
+Duplicate Anchor Rings accepts `set_handle_size(5)`, `set_handle_size(8)` or
+`set_handle_size(12)`. The default is 8.
 
 App and the retained compatibility runtime both use `fontlab-plugmix.json`.
 Choose one runtime per FontLab session; do not combine their startup installers.
@@ -47,15 +52,16 @@ Its code, tests, dependencies and legal attribution are retained.
 For this runtime, install the package and `fontlab-fontlabapp>=1.2.44` in FontLab's
 Python 3.11 environment and explicitly call `fontlab_plugmix.install()` once per
 session. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
-Native per-canvas painters
-are preferred, with App's `EditorPainters` fallback on older builds.
+Native per-canvas painters are preferred, with App's `EditorPainters` fallback
+on older builds.
 
-The compatibility View menu has 19 `Plugmix: Show …` actions and Zoom to Selection.
-Glyph has Delete Small Paths; Window has Step and Repeat Panel and Tool Smart
-Select. Choices live in FontLab's Data directory as `fontlab-plugmix.json`.
-`install(config_dir=...)` selects an owned directory for tests, and
-`boot.uninstall()` removes owned actions, overlays and panels while retaining
-saved choices. Unknown preference keys survive. The compatibility runtime maps
+The compatibility View menu has 19 `Plugmix: Show …` actions and
+`Plugmix: Zoom to Selection`. Glyph has `Plugmix: Delete Small Paths…`. Window
+has `Plugmix: Step and Repeat Panel` and `Plugmix: Tool Smart Select`. On macOS,
+choices default to `fontlab-plugmix.json` in FontLab’s Data directory.
+`fontlab_plugmix.install(config_dir=...)` selects an owned directory for tests.
+`fontlab_plugmix.boot.uninstall()` removes owned actions, overlays and panels
+while retaining saved choices. Unknown preference keys survive. The compatibility runtime maps
 old `nodes_outside_paths` choices to `offcurve_outside_bounds`; this is not a
 cross-runtime migration guarantee.
 
@@ -92,7 +98,9 @@ revision-based invalidation. Stroke, text and ring sizes stay constant while
 zooming. Center Lines, Vertical Metrics, Crosshair, Tops and Bottoms, RSB Line and
 Unitizer request background painting; older builds substitute foreground painting
 and log that choice once. Each reporter captures the glyph separately on repaint;
-zones and native ink bounds are read only when requested.
+zones and native ink bounds are read only when requested. For a displayed master
+override, the ascender, descender, x-height and cap height come from that
+master. Zone edges are available only for the current master.
 
 Native drawing maps glyph points through the glyph text-block transform, the
 block placement and `canvas.mapToViewportF`. Text-block placement matters away
@@ -109,7 +117,7 @@ shortcut and keyboard cursor mapping changes still need an in-app recheck.
 - Step and Repeat duplicates selected contours with count additional copies and
   repeated X/Y offsets through one geometry Undo step. It retains unselected
   contours, leaves copies unselected and refuses shared/transformed outlines,
-  non-master display layers, stale contour counts and zero-offset repeats.
+  layers other than the current master, stale contour counts and zero-offset repeats.
   Count zero or no selection is a no-op. Dock ownership survives temporary
   hiding; the Window toggle provides explicit close if close detection is absent.
 - Smart Select selects whole contours touched by a dragged rectangle; Shift
@@ -139,27 +147,27 @@ class Origin(Reporter):
 Publish these App classes through the `fontlabapp.plugmix` entry-point group,
 or place them in Extensions bundles. Fly returns App's exact `Mark` and
 `Reporter` classes. The retained compatibility runtime has a distinct
-`fontlab_plugmix.Reporter` base and discovers its classes only through
-`fontlab_plugmix.plugins`; the two bases and entry-point groups are not
-interchangeable. Names must be unique and titles
-human-readable. Marks support ring, line, polyline, polygon and text; polygon
-fill is RGBA, coordinates are font units, and stroke/text/diameter values are
-view pixels. `layer = "background"` requests painting beneath native glyphs on
+`fontlab_plugmix.Reporter` base. Register third-party compatibility classes through
+`fontlab_plugmix.plugins`. Names must be unique and titles human-readable.
+Marks support ring, line, polyline, polygon and text. Polygon fill is RGBA.
+Coordinates use font units. Stroke, text and diameter sizes use view pixels. `layer = "background"` requests painting beneath native glyphs on
 supported builds. Callbacks contain failures; reporter compute/paint must not
 write font data.
 
 ## Development checks
 
-Use arm64 Python 3.11 and owned sibling App, Pens and Fly (>=1.3.0) sources. The exact full recipe is:
+Use macOS arm64 Python 3.11 and owned App (>=1.2.44), Pens and Fly (>=1.3.0)
+sources. Run the full suite without selectors.
 
 ```sh
 UV_PYTHON_PREFERENCE=only-system PLUGMIX_FONTLABAPP_SOURCE="$PWD/../fontlab-fontlabapp" sh test.sh
 ```
 
-The runner-layout test requires the sibling App source. The runner explicitly
-installs the selected Pens checkout and selects Fly's `src` on `PYTHONPATH`,
-without installing Fly's full provider cohort. Set `PLUGMIX_PENS_SOURCE` or
-`PLUGMIX_FLY_SOURCE` to select different owned checkouts. The no-selector run
+The runner-layout test uses the default sibling directories
+`fontlab-fontlabapp`, `fontlab-python-pens` and `fontlab-fly`. The wrapper
+installs Pens in editable mode and uses Fly’s `src` on `PYTHONPATH`.
+`PLUGMIX_FONTLABAPP_SOURCE`, `PLUGMIX_PENS_SOURCE` and `PLUGMIX_FLY_SOURCE`
+select the sources for the wrapper. The no-selector run
 executes the complete suite, retaining the compatibility package coverage gate
 and requiring at least 80% line coverage and 80% branch coverage separately for
 every Extensions and Scripts module. Arguments skip the checker; after a selected
@@ -174,14 +182,22 @@ artifacts or FontLab menu/toolbar insertion.
 
 ## Releasing the pack
 
-Push the `v*` tag, then within 10 minutes create the release with notes (`gh release create <tag> --verify-tag --notes-file ...`). The Pack workflow's `release` job waits for the release and attaches `fontlab-python-plugmix-extensions.zip`; it never creates releases. If it timed out, create the release and re-run the job, then check `gh release view <tag> --json assets`.
+Push the release tag in `vMAJOR.MINOR.PATCH` form and create its GitHub release with
+`gh release create <tag> --verify-tag --notes-file <file>`. The Pack workflow
+starts on the tag push. After building the ZIP, its release job waits up to
+10 minutes for the GitHub release and attaches the ZIP. If it times out, create
+the release and rerun that job. Check assets with
+`gh release view <tag> --json assets`.
+
+Dispatch `release.yml` separately to build the compatibility wheel and sdist,
+attach them to the GitHub release and publish them to PyPI.
 
 ## Remaining acceptance
 
-Issue 210's source split is implemented in this paired candidate. Qualify native
-Reporters palette/menu synchronization, toolbar and Tools > Tool, Window > Panels,
-startup, teardown, drawing and writer history on the exact installed tuple.
-Issue 211's existing native checks remain separate. Issue 123 remains paused.
+The released App and Plugmix versions still need to be tested together in
+FontLab. Open checks include Reporters palette and View menu synchronization,
+toolbar and Tools > Tool, Window > Panels, startup, teardown, drawing and
+Undo/Redo.
 Removing the retained compatibility package requires a consumer, distribution,
 source-recovery and licence audit. The source/build website remains separately
 maintained under `src_docs`; private Pages publication remains owner-held.
@@ -193,9 +209,10 @@ Read `AGENTS.md`, `PLAN.md` and `TODO.md` before changes. Qualified source,
 ordinary artifacts, native behavior, canonical adoption and publication have
 separate acceptance gates.
 
-## Issue 233 source/build-only documentation
+## Documentation site build
 
-The site uses fly-january 0.4.0 or later (remote theme assets) with the FontLab menu and footer.
+The locked build uses fly-january 0.4.0 with remote theme assets and the
+FontLab menu and footer.
 Edit `src_docs/md` and `src_docs/mkdocs.yml`, then rebuild `docs/`.
 Use Python 3.13 and uv 0.13.7 in a separate environment. Install the packages
 in `src_docs/requirements.txt` with `--require-hashes`. Run `sh src_docs/build.sh` and
@@ -210,13 +227,13 @@ a site build.
 
 ## Practical outline workflows
 
-- [Round Outline to Grid](src_docs/md/plugins/round-outline-to-grid.md) snaps own outline nodes to a grid.
-- [Move Outlines](src_docs/md/plugins/move-outlines.md) translates outlines without changing advance widths.
-- [Scale Outlines](src_docs/md/plugins/scale-outlines.md) scales outlines about a chosen pivot.
-- [Slant Outlines](src_docs/md/plugins/slant-outlines.md) applies geometric shear.
-- [Measurement Ruler](src_docs/md/plugins/measurement-ruler.md) measures a dragged span.
-- [Node Probe](src_docs/md/plugins/node-probe.md) inspects nearby outline nodes.
-- [Contour Picker](src_docs/md/plugins/contour-picker.md) selects a contour by a nearby node.
+- [Round Outline to Grid](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/src_docs/md/plugins/round-outline-to-grid.md) snaps own outline nodes to a grid.
+- [Move Outlines](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/src_docs/md/plugins/move-outlines.md) translates outlines without changing advance widths.
+- [Scale Outlines](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/src_docs/md/plugins/scale-outlines.md) scales outlines about a chosen pivot.
+- [Slant Outlines](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/src_docs/md/plugins/slant-outlines.md) applies geometric shear.
+- [Measurement Ruler](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/src_docs/md/plugins/measurement-ruler.md) measures a dragged span.
+- [Node Probe](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/src_docs/md/plugins/node-probe.md) inspects nearby outline nodes.
+- [Contour Picker](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/src_docs/md/plugins/contour-picker.md) selects a contour by a nearby node.
 
 The four coordinate filters preserve components, anchors, advance widths and
 native curve types. Tools do not change geometry. Their pages describe scope,

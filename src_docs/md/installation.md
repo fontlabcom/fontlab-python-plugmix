@@ -13,8 +13,9 @@ Choose the separate compatibility package only if you need the older runtime.
    App's marked startup block to `initScript.py` and preserves existing contents.
    Run App's installer again after updating App to refresh the recorded version.
 2. From a source checkout, open Plugmix's `install.vfpy` in FontLab to install
-   the bundles and the Show Reporters action. It requests App and
-   `fontlab-fly>=1.3.0`. If using the ZIP instead, install Fly and its providers
+   the bundles and the Show Reporters action. It requests `fontlab-fontlabapp>=1.2.44`
+   and `fontlab-fly>=1.3.0`. If using the ZIP instead, install Fly 1.3.0 or later
+   and its providers
    in FontLab's Python 3.11 environment and copy the `Extensions` and `Scripts`
    folders into the user-data folder reported by `fontlab.flPreferences().dataPathDefault`.
 3. Restart FontLab for startup discovery and after changing bundle source.
@@ -45,13 +46,14 @@ back completed writes. Native Undo/Redo recovery remains unverified.
 
 ## Compatibility package
 
-From an authorized checkout, install the compatibility package and its App dependency in the owner-managed FontLab Python 3.11 arm64 environment. In an isolated ordinary development environment, the package can be installed with `uv pip install .` once the required App distribution is available. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
+From an authorized checkout, install the compatibility package and `fontlab-fontlabapp>=1.2.44` in the owner-managed FontLab Python 3.11 arm64 environment. In an isolated ordinary development environment, the package can be installed with `uv pip install .` once the required App distribution is available. Use native MeVisLab PythonQt inside FontLab, without another Qt binding.
 
 Start the retained compatibility runtime explicitly with
 `fontlab_plugmix.install()` once per session. Keep App’s startup hook disabled in that session.
 
 ## Runtime and preference ownership
 
-Choose one runtime per session. Do not combine their startup installers or assume a preference migration guarantee. The shared filename is `fontlab-plugmix.json` in FontLab's Data directory. `install(config_dir=...)` selects an owned test directory. Runtime uninstall removes its owned actions, overlays and panels while retaining saved choices. Unknown preference keys survive; failed preference saves roll back activation. Preserve failed-teardown recovery rather than treating a partial teardown as success.
+Choose one runtime per session. Do not combine their startup installers or assume a preference migration guarantee. Both use the filename `fontlab-plugmix.json`. On macOS, the compatibility
+package defaults to FontLab’s Data directory. `install(config_dir=...)` selects an owned test directory. Runtime uninstall removes its owned actions, overlays and panels while retaining saved choices. Unknown preference keys survive; failed preference saves roll back activation. Preserve failed-teardown recovery rather than treating a partial teardown as success.
 
 Filter, Tool and General choices default on until explicitly changed; palettes start hidden. Saved choices retain `enabled`, `enabled_filters`, `enabled_palettes`, `enabled_tools`, `enabled_general` and last-used `params`. The compatibility rename from `nodes_outside_paths` to `offcurve_outside_bounds` is an internal migration only.

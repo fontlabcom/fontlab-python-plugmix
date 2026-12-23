@@ -57,19 +57,24 @@ Preserve Apache-2.0 terms in LICENSE and all attribution in NOTICE.
 
 The retained compatibility package descends from
 `dddadcd9bc8cee21d5f7b8fe60027495e13fd41a`; recovered scripts use App separately.
-`src/fontlab_plugmix/` contains the package. `tests/`, `test.sh` and
-`tests/check_coverage.py` provide its own offline suite and coverage check.
-Use an arm64 Python 3.11 process and the owned sibling App source:
+`src/fontlab_plugmix/` contains the compatibility package. `Extensions/` holds
+50 App bundles and `Scripts/Plugmix/` holds the Show Reporters action.
+`tests/`, `test.sh` and `tests/check_coverage.py` cover both runtimes offline.
+Use macOS arm64 Python 3.11 and owned App (>=1.2.44), Pens and Fly (>=1.3.0) sources:
 
 ```sh
-PLUGMIX_FONTLABAPP_SOURCE="$PWD/../fontlab-fontlabapp" sh test.sh
+UV_PYTHON_PREFERENCE=only-system PLUGMIX_FONTLABAPP_SOURCE="$PWD/../fontlab-fontlabapp" sh test.sh
 ```
 
-The runner-layout test also requires a sibling App source directory. Set
-`UV_PYTHON_PREFERENCE=only-system` and verify the actual interpreter is arm64.
-Run this command without selectors. The wrapper installs this local package and
-the selected App source in its uv test environment. With no arguments, it also
-runs `python3 tests/check_coverage.py coverage.json`. Selectors skip that checker.
+The runner-layout test uses the default sibling directories
+`fontlab-fontlabapp`, `fontlab-python-pens` and `fontlab-fly`. Verify that the
+actual interpreter is arm64. The wrapper installs the local package, App and
+Pens in its uv test environment and uses Fly’s `src` on `PYTHONPATH`. Set
+`PLUGMIX_PENS_SOURCE` and `PLUGMIX_FLY_SOURCE` to select other owned checkouts.
+With no arguments, the wrapper runs `python3 tests/check_coverage.py coverage.json`.
+It checks 80% combined coverage for each compatibility module and 80% line and
+branch coverage separately for each Extensions and Scripts module. Arguments
+skip the checker.
 Keep the ordinary installed pre-push gate as a separate requirement.
 The recorded installed-hook baseline passed 125 tests with zero changed modules.
 That baseline does not prove the full repository checker passed.
@@ -90,11 +95,10 @@ Confirm stale, empty or unknown graph results against the actual source.
 
 Run the exact repository checks. Keep the unchanged 80% coverage gate for each
 complete changed production module where the milestone gate applies.
-Measure all `Scripts` modules separately with branch coverage
-and the unchanged 80% combined gate; the old package/hook selectors cover only
-`src`. Run all tests with `--cov=Scripts --cov-branch` after the full no-selector
-recipe. Keep actual App registration/persistence/menu and rollback tests; source
-checksums establish provenance, not functional coverage.
+Keep the separate Scripts coverage pass. Run all tests with
+`--cov=Scripts --cov-branch` after the full no-selector recipe and retain the
+80% combined gate for each Scripts module. Keep actual App registration,
+persistence, menu and rollback tests.
 Documentation checks cover headers, fences, links, privacy and the exact diff.
 Keep ordinary installed hooks active. Do not bypass a failed gate.
 Obtain independent specification and quality review before a milestone commit.
@@ -127,31 +131,34 @@ The D31 zone/master lane remains reserved. D29 generation/publication gates appl
 
 Qualified integration targets `main`.
 
-## Future plugin architecture
+## Plugin architecture
 
-Issue 210 requires a specified bundle name and manifest contract before code.
-App must own scaffolding, discovery, registration and lifecycle under
-`fontlabapp.plugins`. Plugmix must own concrete bundles under
-`Extensions/reporters`, `filters`, `tools` and `palettes`.
-Discover the actual Extensions root. Test all four kinds, duplicate registration,
-unload/reload, callback failures and owned teardown.
+Specify the bundle name and manifest contract before changing them. App owns
+scaffolding, discovery, registration and lifecycle under `fontlabapp.plugins`.
+Plugmix owns the concrete `Extensions` bundles in `reporters`, `filters`,
+`tools`, `palettes` and `general`. Discover the actual Extensions root and test
+all five kinds, duplicate registration, unload/reload, callback failures and
+owned teardown.
 
-Register a Reporters palette and View > Reporters. Put tools in the toolbar and
-Tools > Tool. Put palettes in Window > Panels. `install.vfpy` must prepare a
-minimal startup hook while preserving existing `initScript.py` contents and
-ownership. Prove this with owned fixtures before any owner installation.
-Replace reporter-per-script activation only after discovery and self-registration
-pass. Retain genuine action scripts. Four additional action scripts are optional.
+Verify the Reporters palette and View > Reporters, tools in the toolbar and
+Tools > Tool, and palettes in Window > Panels. App’s installer owns the minimal
+startup hook through Instamix and must preserve existing `initScript.py` contents
+and ownership. Plugmix’s `install.vfpy` installs the bundles and the Show
+Reporters action. Prove discovery, self-registration and startup preservation
+with owned fixtures before any owner installation. Require discovery and
+self-registration checks before replacing any reporter activation path. Retain
+genuine action scripts. Four additional action scripts are optional.
 
 Issue 211's nine native probes and four minor fixes remain follow-up work.
-The README's dated native observations do not close those integrated checks.
+Earlier native observations do not close those integrated checks.
 The compatibility package is deliberately retained; removing it requires a complete
 consumer/distribution/licence audit and qualified recovery. This additive
-recovery does not finish consolidation or implement the future framework.
+recovery leaves compatibility consolidation open.
 
 ## Issue 233 source/build-only documentation
 
-The site uses fly-january 0.4.0 or later (remote theme assets) with the FontLab menu and footer.
+The locked site build uses fly-january 0.4.0 with remote theme assets and the
+FontLab menu and footer.
 Edit `src_docs/md` and `src_docs/mkdocs.yml`, then rebuild `docs/`.
 Use Python 3.13 and uv 0.13.7 in a separate environment. Install the packages
 in `src_docs/requirements.txt` with `--require-hashes`. Run `sh src_docs/build.sh` and

@@ -2,11 +2,13 @@
 this_file: CHANGELOG.md
 ---
 
-## 2026-12-23 — Plugmix cleanup
+## 1.1.25 — 2026-12-23
+
+### 2026-12-23 — Plugmix cleanup
 
 Clarified bundle descriptions and installation, retired the duplicate startup snippet in favour of App’s Instamix hook, and trimmed the remaining checks.
 
-## Unreleased — Issue 260
+### Unreleased — Issue 260
 
 Reporters and palettes follow the layer displayed for each glyph in text.
 Named master overrides use that master's metrics. Tool and General edits,
@@ -14,6 +16,12 @@ contour selection and Step and Repeat refuse read-only occurrences.
 Tools show each refusal in the status bar. Step and Repeat returns the reason
 to the palette. Filters require editable targets. Palettes refresh reused
 instance layers. The package and all 50 bundles require App 1.2.44 or later.
+
+### Documentation
+
+- Rebuilt the generated site after v1.1.24 (`0f72b1f`).
+- Confirmed the frontend test expects the locked fly-january 0.4.0 wheel
+  (`36137fd`). The full locked suite and generated-output parity remain open.
 
 ## 2026-11-18 — Issue 271 installer source alignment
 

@@ -13,13 +13,11 @@ Check the affected callbacks and package boundaries before the full native pass.
 ## Installer and provider qualification
 
 For Issues 254, 255, 256 and 271, confirm the independent installer review and
-normal hook results for the shipped revisions. Check the released App, Fly and
-provider versions, installed origins and RECORD files, and each installer result.
-App 1.2.31 is the minimum for lowercase bundles. Verify the selected release
-against that floor. For the separate App 1.2.31 publication item, confirm with
-the App owner whether that exact release still needs publishing. Its PyPI version
-endpoint returns 404. Preserve owner files during legacy-bundle migration,
-including modified or unowned bundles.
+normal hook results for the shipped revisions. Qualify App 1.2.44 or later and
+Fly 1.3.0 or later. Check provider versions, installed origins, RECORD files
+and installer results. Refresh the root lock and verify dependency resolution.
+Confirm with the App owner whether the exact 1.2.31 release still needs PyPI
+publication. Preserve modified or unowned bundles during legacy migration.
 
 With D43 admission, use the serialized native lane to exercise the generated
 installer on macOS and Windows. Run App's installer first, then Plugmix's.
@@ -41,6 +39,8 @@ reopen and typing latency. Include these outstanding checks:
   Verify native reporter drawing modes, callback failure containment and
   teardown. Qualify App-based script activation and rendering separately on
   the recovered tuple.
+- **Layers shown in text.** Check named master overrides, changes in
+  interpolation location, metrics and refusal of edits on read-only glyphs.
 - **Step and Repeat.** The owner runs it from a real Glyph window and checks
   selection, repeat and undo history using the actual active-glyph lookup.
 - **Coordinate filters.** Exercise all four dialogs with the coordinated App
@@ -67,7 +67,7 @@ Run the repository recipe there with the required Fly source and verify the
 bundle, startup and compatibility coverage gates. Keep the installed pre-push
 hook and the existing per-module coverage floors.
 
-Qualify the current fly-january site on its merged main SHA. Run the complete
-locked documentation suite, check the installed-theme version assertion against
-the 0.2.1 pin, and verify the generated output in the Documentation workflow.
-Private Pages publication stays owner-held.
+Qualify the 1.1.25 main and tag CI runs and verify the downloadable Extensions
+ZIP, wheel and sdist and PyPI publication. Run the complete locked documentation
+suite on merged main and verify generated-output parity in the Documentation
+workflow. Private Pages publication stays owner-held.

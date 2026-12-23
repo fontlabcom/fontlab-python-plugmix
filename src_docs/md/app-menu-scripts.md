@@ -7,14 +7,14 @@ this_file: src_docs/md/app-menu-scripts.md
 Use these 39 reporters to inspect glyphs without changing their outlines.
 Their bundles live in `Extensions/reporters/`. Each has its own
 `plugin.json` and Python source; no package install or individual launcher is
-needed for a bundle. Bundles and the action require `fontlab-fly>=1.3.0`
-and its providers; their API imports use `fly.ap`, preserving canonical App identity. App's `fontlabapp.plugins` core owns discovery, painter
+needed for a bundle. The pack requires `fontlab-fontlabapp>=1.2.44` and
+`fontlab-fly>=1.3.0` with its providers. Its API imports use `fly.ap`. App's `fontlabapp.plugins` core owns discovery, painter
 registration, preferences, rollback and teardown. `fontlabapp.plugmix` remains
 a deprecated import shim, separate from the retained `fontlab_plugmix` runtime.
 
 App's startup hook discovers the Extensions folder. Enable or disable reporters
 in the Reporters palette or View > Reporters; enabling persists the stable ID.
-Reporters do not edit font geometry. `Scripts/Plugmix/Show Reporters.py` is the
+Reporters inspect the layer shown for each glyph in text without editing it. `Scripts/Plugmix/Show Reporters.py` is the
 remaining optional action script: it opens the palette. Do not combine the two
 runtimes' startup paths. See [installation](installation.md) for setup.
 
@@ -161,4 +161,4 @@ retains class identity on repeated scans; restart FontLab to load changed source
 Third-party packages can still use the retained `fontlabapp.plugmix`
 entry-point group.
 
-Historical App native observations do not qualify activation or rendering of the current Extensions pack. Native palette/menu synchronization, toolbar placement, startup, teardown, drawing and writer history still require qualification on the exact installed App/Plugmix tuple. Issue 211 native probes remain separate.
+Historical App native observations do not qualify activation or rendering of the current Extensions pack. Native palette/menu synchronization, toolbar placement, startup, teardown, drawing and writer history still require qualification on the exact installed App/Plugmix tuple.

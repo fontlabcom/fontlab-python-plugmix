@@ -15,7 +15,8 @@ Stable ID: `contour_picker`
 Both on-curve and off-curve nodes count, on open and closed contours. Equal
 distances prefer the first contour in snapshot order. Components are excluded:
 their decomposed contour indices do not identify editable local contours.
-Clicking with no nearby local node leaves the selection unchanged. The hit
+Clicking with no nearby local node leaves the selection unchanged. Selection
+requires an editable layer. The hit
 radius stays fixed as zoom changes; no usable scale means no hit.
 
 Use it to select a small contour before applying Step and Repeat. This is a

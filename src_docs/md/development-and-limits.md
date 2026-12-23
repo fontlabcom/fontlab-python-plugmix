@@ -5,7 +5,8 @@ this_file: src_docs/md/development-and-limits.md
 # Development and limits
 
 The offline suite checks bundle discovery, menus and plugin behavior without starting FontLab.
-Use arm64 Python 3.11 and owned sibling App, Pens and Fly (>=1.3.0) sources.
+Use macOS arm64 Python 3.11 and owned App (>=1.2.44), Pens and Fly (>=1.3.0)
+sources.
 The runner explicitly prepares Pens and selects Fly's `src` on `PYTHONPATH`.
 Set `PLUGMIX_PENS_SOURCE` or `PLUGMIX_FLY_SOURCE` to select other owned
 checkouts; the isolated-child regression selects that exact source and verifies
@@ -15,7 +16,8 @@ its origin without assuming Fly is installed. The exact full recipe is:
 UV_PYTHON_PREFERENCE=only-system PLUGMIX_FONTLABAPP_SOURCE="$PWD/../fontlab-fontlabapp" sh test.sh
 ```
 
-The runner-layout test requires the sibling App source directory. The
+The runner-layout test uses the default sibling directories
+`fontlab-fontlabapp`, `fontlab-python-pens` and `fontlab-fly`. The
 no-selector run executes the complete suite and the compatibility package's
 coverage gate, plus at least 80% line coverage and 80% branch coverage separately
 for every Extensions and Scripts module. Arguments skip the checker; after a
@@ -31,7 +33,7 @@ contents or publication. Keep the ordinary installed pre-push gate active.
 
 ## Remaining acceptance
 
-Issue 210's source split is implemented: App's `fontlabapp.plugins` core owns
+App's `fontlabapp.plugins` core owns
 scaffolding, discovery, registration and lifecycle; Plugmix supplies 50 manifest
 bundles under `Extensions/` and one Show Reporters action. The deprecated
 `fontlabapp.plugmix` import shim and the separate `fontlab_plugmix` compatibility
@@ -39,8 +41,7 @@ package remain distinct.
 
 Qualify native Reporters palette/View > Reporters synchronization, toolbar and
 Tools > Tool, Window > Panels, startup, teardown, drawing and writer history on
-the exact installed tuple. Issue 211's nine native probes and four minor fixes
-remain separate. Issue 123 remains paused. Removing the compatibility package
+the exact installed App and Plugmix versions. Removing the compatibility package
 still requires a full consumer, distribution, source-recovery and licence audit.
 
 ## Website checks
