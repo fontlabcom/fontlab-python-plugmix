@@ -2,6 +2,17 @@
 this_file: WORK.md
 ---
 
+## 2026-12-23 — Issue 260, per-glyph location
+
+With the paired App sources, `./test.sh` passed 460 tests and the coverage
+gate (98% overall). The existing App tag-history test skipped because the
+checkout lacks v1.2.9. Python 3.11 used a temporary uv cache and
+`HATCH_BUILD_NO_HOOKS=1` to avoid writing to read-only sibling sources.
+
+The compatibility package now imports App's occurrence helpers. Before
+distribution, set its App minimum to the first release containing those
+helpers. No release version was assigned here. Live FontLab remains untested.
+
 ## Current state
 
 The fly-january branch includes the owner’s Instamix 1.0.18 installer and the

@@ -34,9 +34,9 @@ class ToolContext:
     def __init__(self, services: Any) -> None:
         self.services = services
 
-    def snapshot(self) -> snapshot.GlyphSnapshot | None:
+    def snapshot(self, *, editing: bool = False) -> snapshot.GlyphSnapshot | None:
         """Capture through the workspace path, never CurrentGlyph()."""
-        active = snapshot.active_glyph(self.services.fontlab)
+        active = snapshot.active_glyph(self.services.fontlab, editing=editing)
         if active is None:
             return None
         return snapshot.capture(
@@ -46,14 +46,14 @@ class ToolContext:
 
     def select(self, indices: tuple[int, ...], *, toggle: bool = False) -> None:
         """Change selection flags only; no outline geometry or history write."""
-        active = snapshot.active_glyph(self.services.fontlab)
+        active = snapshot.active_glyph(self.services.fontlab, editing=True)
         if active is not None:
             snapshot.select_contours(active.layer, indices, toggle=toggle)
             self.redraw()
 
     def edit(self, plan_fn: Any, title: str) -> Any:
         """Commit a caller-provided `(work, facts, editor)` through App's writer."""
-        work, facts, editor = plan_fn(self.snapshot())
+        work, facts, editor = plan_fn(self.snapshot(editing=True))
         return import_module("fontlabapp.layer_writer").apply_work(
             work, title, facts, editor
         )

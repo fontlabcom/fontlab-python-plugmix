@@ -61,6 +61,7 @@ def test_capture_copies_transformed_nodes_anchors_metrics_immutably():
     outline = NS(isComponent=False, contours=[contour], transform=Transform())
     component = NS(isComponent=True, contours=[contour], transform=Transform())
     layer = NS(
+        name="Regular",
         shapes=[outline, component],
         anchors=[NS(name="top", point=Point(5, 6))],
         advanceWidth=600,
@@ -112,6 +113,35 @@ def test_capture_copies_transformed_nodes_anchors_metrics_immutably():
         snapshot.advance = 10
 
 
+def test_preview_uses_displayed_master_metrics_without_shared_zones() -> None:
+    package = NS(
+        master="Regular",
+        masters=["Regular", "Bold"],
+        italicAngle_value=0,
+        upm=1000,
+        ps_zonesT=[NS(name="cap", position=700, width=12)],
+    )
+    glyph = NS(isNull=False, package=package, activeLayer=NS(name="Regular"))
+    bold = NS(name="Bold", isNull=False, shapes=[], anchors=[], advanceWidth=700)
+    info = NS(glyph=glyph, activeLayer=bold, isEditable=False)
+    fontlab = NS(
+        FontMetrics=lambda pkg, master: NS(
+            ascender=800,
+            descender=-200,
+            xHeight=500,
+            capsHeight=740 if master == "Bold" else 700,
+        )
+    )
+    shot = capture(
+        resolve_source(info),
+        fontlab=fontlab,
+        items=lambda get: list(get()),
+        include_zones=True,
+    )
+    assert shot.metrics.cap_height == 740
+    assert shot.metrics.zones == ()
+
+
 def test_palette_active_glyph_and_selection_key_follow_current_master():
     node = NS(selected=False)
     contour = NS(nodes=lambda: [node])
@@ -154,6 +184,18 @@ def test_palette_active_glyph_and_selection_key_follow_current_master():
     info.symbol.layerName = "Alt"
     named = active_glyph(fontlab, items=lambda get: list(get()))
     assert named is not None
+    glyph.package.master = "Bold"
+    glyph.activeLayer = layer
+    info.activeLayer = NS(id=37, name="#instance", isNull=False, shapes=[shape])
+    info.isEditable = False
+    shown = active_glyph(fontlab)
+    assert shown.layer is info.activeLayer
+    assert resolve_source(info).layer is info.activeLayer
+    assert palette_key(shown) != palette_key(named)
+    info.activeLayer = None
+    assert active_glyph(fontlab) is None
+    assert resolve_source(info) is None
+    del info.activeLayer, info.isEditable
     package.isNull = True
     assert active_glyph(fontlab) is None
     package.isNull = False
