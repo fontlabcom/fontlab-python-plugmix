@@ -854,17 +854,20 @@
 
 
 <h1 id="development-and-limits">Development and limits</h1>
-<p>Use arm64 Python 3.11 and owned sibling App, Pens and Fly (&gt;=1.3.0) sources.
+<p>The offline suite checks bundle discovery, menus and plugin behavior without starting FontLab.
+Use macOS arm64 Python 3.11 and owned App (&gt;=1.2.44), Pens and Fly (&gt;=1.3.0)
+sources.
 The runner explicitly prepares Pens and selects Fly's <code>src</code> on <code>PYTHONPATH</code>.
 Set <code>PLUGMIX_PENS_SOURCE</code> or <code>PLUGMIX_FLY_SOURCE</code> to select other owned
 checkouts; the isolated-child regression selects that exact source and verifies
 its origin without assuming Fly is installed. The exact full recipe is:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">UV_PYTHON_PREFERENCE</span><span class="o">=</span>only-system<span class="w"> </span><span class="nv">PLUGMIX_FONTLABAPP_SOURCE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/../fontlab-fontlabapp"</span><span class="w"> </span>sh<span class="w"> </span>test.sh
 </code></pre></div>
-<p>The runner-layout test requires the sibling App source directory. The
+<p>The runner-layout test uses the default sibling directories
+<code>fontlab-fontlabapp</code>, <code>fontlab-python-pens</code> and <code>fontlab-fly</code>. The
 no-selector run executes the complete suite and the compatibility package's
 coverage gate, plus at least 80% line coverage and 80% branch coverage separately
-for every Extensions and Scripts module and the startup snippet. Arguments skip the checker; after a
+for every Extensions and Scripts module. Arguments skip the checker; after a
 selected run, use the full suite before invoking
 <code>python3 tests/check_coverage.py coverage.json</code>.</p>
 <p>Tests exercise real App bundle discovery, boot, registry and menus with fake host
@@ -872,21 +875,20 @@ owners and temporary preferences. Reporter behavior assertions are retained with
 imports redirected to bundle modules. Registration tests cover repeated enable,
 menu disable, unknown preferences and failed-save rollback. These offline checks
 do not establish native rendering, owner installation, installed artifact
-contents or publication. Keep the ordinary installed pre-push gate active.</p>
+contents or publication. The pre-push gate runs the repository's tests and a lint check.</p>
 <h2 id="remaining-acceptance">Remaining acceptance</h2>
-<p>Issue 210's source split is implemented: App's <code>fontlabapp.plugins</code> core owns
+<p>App's <code>fontlabapp.plugins</code> core owns
 scaffolding, discovery, registration and lifecycle; Plugmix supplies 50 manifest
 bundles under <code>Extensions/</code> and one Show Reporters action. The deprecated
 <code>fontlabapp.plugmix</code> import shim and the separate <code>fontlab_plugmix</code> compatibility
 package remain distinct.</p>
 <p>Qualify native Reporters palette/View &gt; Reporters synchronization, toolbar and
 Tools &gt; Tool, Window &gt; Panels, startup, teardown, drawing and writer history on
-the exact installed tuple. Issue 211's nine native probes and four minor fixes
-remain separate. Issue 123 remains paused. Removing the compatibility package
+the exact installed App and Plugmix versions. Removing the compatibility package
 still requires a full consumer, distribution, source-recovery and licence audit.</p>
 <h2 id="website-checks">Website checks</h2>
 <p>Use a separate Python 3.13 environment and uv 0.13.7, installing the exact hash-locked <code>src_docs/requirements.txt</code>. Run <code>sh src_docs/build.sh</code> and <code>python -m unittest discover -s tests_docs -v</code>. These checks build complete catalogue pages without importing App or Plugmix. The build captures the source commit's timestamp once and both main-triggered jobs use it. A generated output child must be a direct docs-only child of the source SHA with identical non-doc source. The read-only second job checks the actual immutable output and requires full tracked and untracked parity.</p>
-<p>Earlier recovery test results remain historical source qualification and do not qualify the current Extensions tuple. No product code, fixtures, startup script, recovery hash pin or licence is changed by this site. Publication, owner installation and native FontLab rendering remain separate. Private Pages configuration, permissions and requests stay owner-held.</p>
+<p>Earlier recovery tests apply to the revisions they tested. The published site check, owner installation and native FontLab rendering remain separate.</p>
 
 
 

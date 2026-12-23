@@ -879,18 +879,17 @@
 <p><code>src/fontlab_plugmix/</code> remains a separate installable package with 19 reporters,
 an undoable Filter, a dockable Palette, a native Tool and a General menu command.
 Its code, tests, dependencies and legal attribution are retained.</p>
-<p>For this runtime, install the package and <code>fontlab-fontlabapp</code> in FontLab's
+<p>For this runtime, install the package and <code>fontlab-fontlabapp&gt;=1.2.44</code> in FontLab's
 Python 3.11 environment and explicitly call <code>fontlab_plugmix.install()</code> once per
-session. The optional <code>initScript-snippet.py</code> now targets App through
-<code>fly.ap.plugins.install()</code> and must not be combined with the compatibility
-installer. Use native MeVisLab PythonQt inside FontLab, without another Qt
+session. Keep App’s startup hook disabled in that session. Use native MeVisLab PythonQt inside FontLab, without another Qt
 binding. Native per-canvas painters are preferred, with App's <code>EditorPainters</code>
 fallback on older builds.</p>
-<p>The compatibility View menu has 19 <code>Plugmix: Show …</code> actions and Zoom to Selection.
-Glyph has Delete Small Paths; Window has Step and Repeat Panel and Tool Smart
-Select. Choices live in FontLab's Data directory as <code>fontlab-plugmix.json</code>.
-<code>install(config_dir=...)</code> selects an owned directory for tests, and
-<code>boot.uninstall()</code> removes owned actions, overlays and panels while retaining
+<p>The compatibility View menu has 19 <code>Plugmix: Show …</code> actions and
+<code>Plugmix: Zoom to Selection</code>. Glyph has <code>Plugmix: Delete Small Paths…</code>. Window
+has <code>Plugmix: Step and Repeat Panel</code> and <code>Plugmix: Tool Smart Select</code>. On macOS,
+choices default to <code>fontlab-plugmix.json</code> in FontLab’s Data directory.
+<code>fontlab_plugmix.install(config_dir=...)</code> selects an owned directory for tests.
+<code>fontlab_plugmix.boot.uninstall()</code> removes owned actions, overlays and panels while retaining
 saved choices. Unknown preference keys survive. The compatibility runtime maps
 old <code>nodes_outside_paths</code> choices to <code>offcurve_outside_bounds</code>; this is not a
 cross-runtime migration guarantee.</p>
@@ -989,7 +988,9 @@ revision-based invalidation. Stroke, text and ring sizes stay constant while
 zooming. Center Lines, Vertical Metrics, Crosshair, Tops and Bottoms, RSB Line and
 Unitizer request background painting; older builds substitute foreground painting
 and log that choice once. Each reporter captures the glyph separately on repaint;
-zones and native ink bounds are read only when requested.</p>
+zones and native ink bounds are read only when requested. For a displayed master
+override, the ascender, descender, x-height and cap height come from that
+master. Zone edges are available only for the current master.</p>
 <p>Native drawing maps glyph points through the glyph text-block transform, the
 block placement and <code>canvas.mapToViewportF</code>. Text-block placement matters away
 from the canvas origin. Native compatibility observations are historical;
@@ -1004,7 +1005,7 @@ shortcut and keyboard cursor mapping changes still need an in-app recheck.</p>
 <li>Step and Repeat duplicates selected contours with count additional copies and
   repeated X/Y offsets through one geometry Undo step. It retains unselected
   contours, leaves copies unselected and refuses shared/transformed outlines,
-  non-master display layers, stale contour counts and zero-offset repeats.
+  layers other than the current master, stale contour counts and zero-offset repeats.
   Count zero or no selection is a no-op. Dock ownership survives temporary
   hiding; the Window toggle provides explicit close if close detection is absent.</li>
 <li>Smart Select selects whole contours touched by a dragged rectangle; Shift

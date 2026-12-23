@@ -834,12 +834,12 @@
 
 
 <h1 id="round-outline-to-grid">Round Outline to Grid</h1>
-<p>Bundle: <code>Extensions/filters/RoundOutlineToGrid.fontlabfilter</code>\
-Stable ID: <code>round_outline_to_grid</code></p>
 <p>Round fractional outline coordinates to a regular grid before checking point
 alignment. Open this filter from the Glyph menu, set <strong>Grid spacing</strong>, and apply it to
 the selected glyphs. A grid of 1 rounds to whole font units; 0.5 gives half-unit
 positions. Review curves afterwards: rounding handles can alter their shape.</p>
+<p>Bundle: <code>Extensions/filters/RoundOutlineToGrid.fontlabfilter</code>\
+Stable ID: <code>round_outline_to_grid</code></p>
 <table>
 <thead>
 <tr>
@@ -866,10 +866,8 @@ The pure API accepts grid spacing down to 0.000001, but that precision
 cannot be entered in the current dialog. Use at least 0.001 in the dialog;
 a value rounded to zero fails validation.</p>
 <h2 id="scope-and-safety">Scope and safety</h2>
-<p>The four coordinate filters require the coordinated App coordinate-writer
-change. Older App versions with the deletion-only Filter writer cannot apply
-them. No released App version has yet been assigned to this requirement; use
-the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.</p>
+<p>The four coordinate filters use App's coordinate writer. Like the rest of the
+pack, they require <code>fontlab-fontlabapp&gt;=1.2.44</code>.</p>
 <p>A partial native write follows App's existing <code>PartialWriteError</code> recovery:
 use <strong>Edit &gt; Undo</strong> as directed by the error. It does not automatically roll
 back completed writes. Native Undo/Redo recovery remains unverified.</p>

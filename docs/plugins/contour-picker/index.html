@@ -834,16 +834,17 @@
 
 
 <h1 id="contour-picker">Contour Picker</h1>
-<p>Bundle: <code>Extensions/tools/ContourPicker.fontlabtool</code>\
-Stable ID: <code>contour_picker</code></p>
 <p>Select an entire local contour with one click. Activate Contour Picker from
 Tools &gt; Tool or the toolbar, then left-click within <strong>12 view pixels</strong> of any
 of its nodes. The contour containing the nearest node replaces the existing
 contour selection. Hold <strong>Shift</strong> to toggle that contour instead.</p>
+<p>Bundle: <code>Extensions/tools/ContourPicker.fontlabtool</code>\
+Stable ID: <code>contour_picker</code></p>
 <p>Both on-curve and off-curve nodes count, on open and closed contours. Equal
 distances prefer the first contour in snapshot order. Components are excluded:
 their decomposed contour indices do not identify editable local contours.
-Clicking with no nearby local node leaves the selection unchanged. The hit
+Clicking with no nearby local node leaves the selection unchanged. Selection
+requires an editable layer. The hit
 radius stays fixed as zoom changes; no usable scale means no hit.</p>
 <p>Use it to select a small contour before applying Step and Repeat. This is a
 node-proximity picker, not a curve-distance or filled-area picker: a click near

@@ -834,12 +834,12 @@
 
 
 <h1 id="slant-outlines">Slant Outlines</h1>
-<p>Bundle: <code>Extensions/filters/SlantOutlines.fontlabfilter</code>\
-Stable ID: <code>slant_outlines</code></p>
 <p>Apply a geometric shear to drawn outlines. Open this filter from the Glyph
 menu, set <strong>Rightward angle (degrees)</strong> and <strong>Pivot Y</strong>, then apply it to selected glyphs. An angle
 of 10° with Pivot Y = 0 leans points above the baseline to the right while
 keeping baseline points fixed. This is geometric slant, not optical correction.</p>
+<p>Bundle: <code>Extensions/filters/SlantOutlines.fontlabfilter</code>\
+Stable ID: <code>slant_outlines</code></p>
 <table>
 <thead>
 <tr>
@@ -869,10 +869,8 @@ italic-angle metadata. Recheck spacing, anchors and curve appearance separately.
 explicit minimum or maximum use dialog bounds of −1,000,000 or 1,000,000
 respectively; the pure parameter API accepts the values listed above.</p>
 <h2 id="scope-and-safety">Scope and safety</h2>
-<p>The four coordinate filters require the coordinated App coordinate-writer
-change. Older App versions with the deletion-only Filter writer cannot apply
-them. No released App version has yet been assigned to this requirement; use
-the reviewed paired App/Plugmix source tuple, not the manifest minimum alone.</p>
+<p>The four coordinate filters use App's coordinate writer. Like the rest of the
+pack, they require <code>fontlab-fontlabapp&gt;=1.2.44</code>.</p>
 <p>A partial native write follows App's existing <code>PartialWriteError</code> recovery:
 use <strong>Edit &gt; Undo</strong> as directed by the error. It does not automatically roll
 back completed writes. Native Undo/Redo recovery remains unverified.</p>
