@@ -68,9 +68,9 @@ def test_install_table_when_parsed_then_declares_bundles_and_dependencies_withou
         and install["id"] == "com.fontlab.python-plugmix"
     )
     assert install["extensions"] == "Extensions" and install["packages"] == []
-    assert project["project"]["dependencies"] == ["fontlab-fontlabapp>=1.2.31"]
+    assert project["project"]["dependencies"] == ["fontlab-fontlabapp>=1.2.44"]
     assert install["dependencies"] == [
-        "fontlab-fontlabapp>=1.2.31",
+        "fontlab-fontlabapp>=1.2.44",
         "fontlab-fly>=1.3.0",
     ]
 

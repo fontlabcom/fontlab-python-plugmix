@@ -21,15 +21,19 @@ def test_app_requirements_when_installed_then_support_the_complete_pack():
     ):
         assert [
             item for item in dependencies if item.startswith("fontlab-fontlabapp")
-        ] == ["fontlab-fontlabapp>=1.2.31"]
+        ] == ["fontlab-fontlabapp>=1.2.44"]
 
 
-def test_bundle_floors_when_discovered_then_require_the_released_plugin_core():
+def test_bundle_floors_when_discovered_then_require_per_glyph_location():
     paths = sorted((ROOT / "Extensions").rglob("plugin.json"))
     assert len(paths) == 50
     for path in paths:
-        expected = "1.2.31"
-        assert json.loads(path.read_text())["min_app_version"] == expected, str(path)
+        assert (
+            bundles.manifest(path.parent, version="1.2.44")["min_app_version"]
+            == "1.2.44"
+        )
+        with pytest.raises(ValueError, match=r"requires App 1\.2\.44"):
+            bundles.manifest(path.parent, version="1.2.43")
 
 
 def test_reference_pack_when_discovered_twice_then_all_five_kinds_keep_identity():
@@ -115,12 +119,12 @@ def test_filter_floors_when_loaded_then_match_the_app_writer_they_need():
     floors = _filter_floors()
     assert set(floors) == DELETION_ONLY_FILTERS | COORDINATE_FILTERS
     for name in DELETION_ONLY_FILTERS:
-        assert floors[name] == "1.2.31", (
+        assert floors[name] == "1.2.44", (
             f"{name} needs the App plugin core first shipped in v1.2.9"
         )
     for name in COORDINATE_FILTERS:
         floor = floors[name]
-        assert floor == "1.2.31", (
+        assert floor == "1.2.44", (
             f"{name} builds coordinate edits; only v1.2.10+ ships the writer"
         )
     assert PLACEHOLDER_FLOOR not in floors.values()

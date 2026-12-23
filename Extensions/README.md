@@ -31,7 +31,7 @@ Extensions/reporters/NodeIndexes.fontlabreporter/
   "kind": "reporter",
   "version": "1.0.0",
   "entry": "node_indexes:NodeIndexes",
-  "min_app_version": "1.2.9"
+  "min_app_version": "1.2.44"
 }
 ```
 
@@ -74,4 +74,8 @@ The four coordinate filters preserve components, anchors, advance widths and
 native curve types. Tools do not change geometry. Their pages describe scope,
 parameters and interaction limits; native verification remains open.
 
-Canonical lowercase bundle suffixes require App 1.2.31 or newer. Legacy title-case suffixes remain accepted by App. Instamix 1.0.8 provides the qualified safeguard that refuses distinct modified or unowned legacy bundle conflicts. App 1.2.31 wheel/sdist are available from its GitHub release; PyPI publication remains pending an administrative trusted-publisher fix. Plugmix release/deployment and native/Windows migration remain separate qualification steps.
+The current pack requires App 1.2.44 or newer for per-glyph location support.
+App 1.2.31 introduced canonical lowercase bundle suffixes. App still accepts
+legacy title-case suffixes. Instamix 1.0.8 refuses conflicts with modified or
+unowned legacy bundles. Plugmix release, deployment and native Windows migration
+remain separate qualification steps.

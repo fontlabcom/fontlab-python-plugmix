@@ -4,14 +4,15 @@ this_file: WORK.md
 
 ## 2026-12-23 — Issue 260, per-glyph location
 
-With the paired App sources, `./test.sh` passed 460 tests and the coverage
-gate (98% overall). The existing App tag-history test skipped because the
-checkout lacks v1.2.9. Python 3.11 used a temporary uv cache and
-`HATCH_BUILD_NO_HOOKS=1` to avoid writing to read-only sibling sources.
+Fix round 1 raised both App requirements and all 50 bundle minimums to
+1.2.44. The manifests reject 1.2.43 and accept 1.2.44. The ordinary
+`./test.sh` dependency resolution rejected the unreleased App checkout.
 
-The compatibility package now imports App's occurrence helpers. Before
-distribution, set its App minimum to the first release containing those
-helpers. No release version was assigned here. Live FontLab remains untested.
+For paired source testing only, `SETUPTOOLS_SCM_PRETEND_VERSION=1.2.44+local`
+labelled SCM builds in an isolated uv cache. With Python 3.11 and
+`HATCH_BUILD_NO_HOOKS=1`, `./test.sh` passed 461 tests and the coverage gate
+(98% overall). The existing App tag-history test skipped because the
+checkout lacks v1.2.9. Released App 1.2.44 and live FontLab remain untested.
 
 ## Current state
 

@@ -7,7 +7,9 @@ this_file: CHANGELOG.md
 Reporters and palettes follow the layer displayed for each glyph in text.
 Named master overrides use that master's metrics. Tool and General edits,
 contour selection and Step and Repeat refuse read-only occurrences.
-Requires the matching App per-glyph location helpers.
+Tools show each refusal in the status bar. Step and Repeat returns the reason
+to the palette. Filters require editable targets. Palettes refresh reused
+instance layers. The package and all 50 bundles require App 1.2.44 or later.
 
 ## 2026-11-18 — Issue 271 installer source alignment
 

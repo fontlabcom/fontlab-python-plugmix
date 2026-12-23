@@ -135,6 +135,9 @@ def palette_key(
     """Read a cheap revision and node-selection key without a full snapshot."""
     if active is None:
         return None
+    if getattr(active.layer, "name", None) == "#instance":
+        # FontLab reuses this layer without changing the glyph revision.
+        return (object(),)
     if items is None:
         items = import_module("fontlabapp.qtsafe").qt_list
     stamp = active.glyph.lastModified
@@ -160,8 +163,10 @@ def palette_key(
 
 
 def selected_layers() -> Any:
-    """Read the active Font/Glyph window selection through App's checked adapter."""
-    return import_module("fontlabapp.layer_selection").capture(monotonic() + 2)
+    """Require editable targets for filter operations."""
+    return import_module("fontlabapp.layer_selection").capture(
+        monotonic() + 2, editing=True
+    )
 
 
 def select_contours(
