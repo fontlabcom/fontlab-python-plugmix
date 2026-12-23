@@ -139,7 +139,7 @@ wheels = [
 
 [[package]]
 name = "fontlab-fontlabapp"
-version = "1.2.42"
+version = "1.2.44"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fontlab-python-pens" },
@@ -147,9 +147,9 @@ dependencies = [
     { name = "python-box" },
     { name = "uharfbuzz" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a7/10/57f606ec24cce1730a5861141904abc9e5f1a8b79d0518ca2a2f5490da3f/fontlab_fontlabapp-1.2.42.tar.gz", hash = "sha256:0551c69367c26aad640fb52a4fd7159ed6efee234749c655bdb1da45f6a24741", size = 4072163, upload-time = "2026-11-18T23:18:11.157Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c7/fd/9c9a95b945933339f3cc704985005bb4b993e5a06a79203b8e395ce6d796/fontlab_fontlabapp-1.2.44.tar.gz", hash = "sha256:564d86d22a3045036212201428db229a56ac007163e8c41c41ac035a1185c4f4", size = 4493719, upload-time = "2026-12-23T16:46:17.415Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/67/0a/d620b57714704ec351cfdbba4abfe681b0bbadc7d69d8cf82230e8243e86/fontlab_fontlabapp-1.2.42-py3-none-any.whl", hash = "sha256:3389d4b4df7a260d1589c962970acd172aa26add49bec10bdee710c49ef2fea5", size = 2396941, upload-time = "2026-11-18T23:18:09.309Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/37/203d77d10e1ef1b4115456e55a64b8d0e1c9e1fa70064671d03e823580d6/fontlab_fontlabapp-1.2.44-py3-none-any.whl", hash = "sha256:3399c9f5c5997f01dd7f594879b7706ac3ceb95fc8cae3c90fe687fe615c7384", size = 2603019, upload-time = "2026-12-23T16:46:15.356Z" },
 ]
 
 [[package]]
@@ -176,7 +176,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fontlab-fontlabapp", specifier = ">=1.2.31" },
+    { name = "fontlab-fontlabapp", specifier = ">=1.2.44" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "pytest-cov", marker = "extra == 'test'" },
 ]
