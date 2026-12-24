@@ -39,6 +39,9 @@ bundles under `Extensions/` and one Show Reporters action. The deprecated
 `fontlabapp.plugmix` import shim and the separate `fontlab_plugmix` compatibility
 package remain distinct.
 
+See [TODO](https://github.com/fontlabcom/fontlab-python-plugmix/blob/main/TODO.md) for the open checks and the
+[README](https://github.com/fontlabcom/fontlab-python-plugmix#release) for the release steps.
+
 Qualify native Reporters palette/View > Reporters synchronization, toolbar and
 Tools > Tool, Window > Panels, startup, teardown, drawing and writer history on
 the exact installed App and Plugmix versions. Removing the compatibility package

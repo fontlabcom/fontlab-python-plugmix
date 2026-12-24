@@ -2,7 +2,9 @@
 this_file: AGENTS.md
 ---
 
-# Plugmix: agent guide
+# Plugmix: guide for changes
+
+Plugmix has 50 plugins ("bundles") for FontLab App and, separately, the older package `fontlab_plugmix`.
 
 ## Owner priority: functional progress first (2026-11-15)
 
@@ -16,171 +18,70 @@ Record deferred checks and known limits plainly. Do not call untested native, in
 
 Choose the next substantial useful feature or shared fix and carry its affected providers and consumers together. Timebox supporting investigation; once focused checks establish a usable increment, continue functionality work. Queue detailed testing for a later pass with its concrete remaining checks instead of letting test infrastructure displace product delivery.
 
-## Current-source release qualification — 2026-11-14
+## Layout
 
-The older no-release rule applies to its historical source-recovery milestone.
-Current workspace D43 authorizes a qualified new release through normal hooks,
-review, main/tag CI and downloaded-artifact checks. Functional priority changes
-the work order, not mandatory delivery gates or native fences. Keep compatibility
-wheel/sdist, curated Extensions ZIP and startup/helper acceptance separate.
+| Path | Content |
+| --- | --- |
+| `Extensions/<kind>/` | 50 bundles: 39 reporters, five filters, four tools, one palette, one general command. |
+| `Scripts/Plugmix/` | The Show Reporters action. |
+| `src/fontlab_plugmix/` | The older compatibility package: 19 reporters, a filter, a palette, a tool and a general command. |
+| `tests/`, `test.sh`, `tests/check_coverage.py` | Tests of both runtimes without FontLab, and the coverage limits. |
+| `tools/` | Builds and checks the Extensions ZIP. |
+| `src_docs/`, `tests_docs/`, `docs/` | Source and tests of the site, and the generated site. Do not edit `docs/` by hand. |
 
-## Live font testing in FontLab (owner instruction, 2026-11-10)
+## Rules for plugins
 
-Under workspace D44, test, verify and edit in the font that is open in FontLab 9. Don't hold back
-because the owner might be working on it. Just work in it. If no font is open,
-open a VFJ from `~/Desktop` first (File > Open, or `fontlab.flPackage(path)`
-and `flWorkspace.instance().addPackage`). Those VFJs are for agents. Add glyphs,
-kerning pairs, elements, contours, masters or anything else the test needs,
-and save the files when that helps. This replaces older rules that required an
-empty FontLab session or forbade editing open fonts. `fl-native.sh --mutating`
-now runs with fonts open (`FL_REQUIRE_EMPTY=1` restores the old check).
-FontLab preferences, Output folders and global update queues stay untouched. The
-serialized lock still applies: one native run at a time. Don't quit or restart
-FontLab, and don't close fonts from Python, because that has crashed the host.
+- App owns scaffolding, discovery, registration, settings, the startup hook and teardown under `fontlabapp.plugins`. Plugmix owns the concrete bundles. Fix shared faults in App and carry them through Fly and the bundles. Specify a bundle name or a manifest change before you make it.
+- Keep `compute()` of a reporter pure. Reporters never write font data. Filters, tools and palettes edit only through the host writers, with the documented Undo step. Contain exceptions in paint and Qt callbacks.
+- In the compatibility package keep geometry and metrics capture in `snapshot.py`, painter access in `backend.py` and startup imports in `boot.py`.
+- Use `EditorPainters` and `OwnedMenus` of App for ownership and teardown. Preserve the settings file, its unknown keys and the recovery after a failed teardown.
+- Keep the two runtimes and their entry point groups apart. Both use `fontlab-plugmix.json`; never install both in one session.
+- App's installer adds the startup hook through Instamix and must keep the existing content of `initScript.py`. The `install.vfpy` here installs the bundles and the Show Reporters action. Prove discovery, registration and an unchanged startup file with your own fixtures before you install for the owner or replace a way to turn on reporters.
+- Test all five kinds, double registration, unload and reload, callback failures and teardown when you change shared behaviour.
+- Use the PythonQt of FontLab. Do not import another Qt binding into FontLab.
+- Keep Apache-2.0 in LICENSE and all credits in NOTICE.
+- The compatibility package and the `fontlabapp.plugmix` shim stay until an audit of users, distribution, licences and recovery is complete.
+- Do not change runtime dependencies, startup or recovery pins for a site build.
 
-The Show Reporters action uses App through `fly.ap.plugins`.
-The retained `fontlab_plugmix` compatibility
-package separately provides 19 reporters, a Filter, a Palette, a Tool and a
-General plugin. Keep these runtime and entry-point groups distinct; both use
-the Plugmix preference filename and must not be installed together in one session. Keep geometry and metrics capture in `snapshot.py`, painter
-access in `backend.py`, and startup imports in `boot.py`.
-Keep reporter `compute()` pure. Reporter compute and paint must not write font
-data. Filters and Palettes can make the documented undoable font edits through
-the host writers. Keep native reads and writes out of pure compute methods.
-Contain exceptions inside paint and Qt signal callbacks.
-Use App's `EditorPainters` and `OwnedMenus` for ownership and teardown.
-Preserve the preference JSON, unknown keys and failed-teardown recovery.
-Use native PythonQt in FontLab. Do not import another Qt binding into the host.
-Preserve Apache-2.0 terms in LICENSE and all attribution in NOTICE.
+## Checks
 
-## Development checks
-
-The retained compatibility package descends from
-`dddadcd9bc8cee21d5f7b8fe60027495e13fd41a`; recovered scripts use App separately.
-`src/fontlab_plugmix/` contains the compatibility package. `Extensions/` holds
-50 App bundles and `Scripts/Plugmix/` holds the Show Reporters action.
-`tests/`, `test.sh` and `tests/check_coverage.py` cover both runtimes offline.
-Use macOS arm64 Python 3.11 and owned App (>=1.2.44), Pens and Fly (>=1.3.0) sources:
+Use macOS on Apple silicon, Python 3.11 (arm64), and checkouts of App (1.2.44 or later), Pens and Fly (1.3.0 or later) beside this one:
 
 ```sh
 UV_PYTHON_PREFERENCE=only-system PLUGMIX_FONTLABAPP_SOURCE="$PWD/../fontlab-fontlabapp" sh test.sh
 ```
 
-The runner-layout test uses the default sibling directories
-`fontlab-fontlabapp`, `fontlab-python-pens` and `fontlab-fly`. Verify that the
-actual interpreter is arm64. The wrapper installs the local package, App and
-Pens in its uv test environment and uses Fly’s `src` on `PYTHONPATH`. Set
-`PLUGMIX_PENS_SOURCE` and `PLUGMIX_FLY_SOURCE` to select other owned checkouts.
-With no arguments, the wrapper runs `python3 tests/check_coverage.py coverage.json`.
-It checks 80% combined coverage for each compatibility module and 80% line and
-branch coverage separately for each Extensions and Scripts module. Arguments
-skip the checker.
-The pre-push gate runs the repository's tests and a lint check.
-The recorded installed-hook baseline passed 125 tests with zero changed modules.
-That baseline does not prove the full repository checker passed.
-The later full no-selector `sh test.sh` run on 2026-11-05 at 21:46:13 UTC
-passed: exit 0, 125 tests and the full per-module checker. It used this
-source and owned App `fb6a93776772b996b25604f88711feb300b90109`.
-The observed 96% overall line coverage supplements the unchanged 80%
-combined-module policy. Requalify after a source or App tuple change.
-Offline fake-host tests do not establish native or installed-artifact acceptance.
+Check that the interpreter is arm64. `PLUGMIX_PENS_SOURCE` and `PLUGMIX_FLY_SOURCE` select other checkouts. Without arguments the script also checks coverage: 80 % combined for each module of the compatibility package, and 80 % of lines and 80 % of branches for each module in Extensions and Scripts. Arguments skip this check. Keep the real App registration, settings, menu and rollback tests.
 
-## Review and delivery
+For the site use Python 3.13 and uv 0.13.7 with `src_docs/requirements.txt` (`--require-hashes`), then `sh src_docs/build.sh` and `python -m unittest discover -s tests_docs -v`. Every push to `main` builds the site and checks that it matches its source.
 
-Read README, PLAN, TODO, WORK and CHANGELOG before work. Use an isolated checkout.
-Preserve the owner's branches, index, edits, archives and licences.
-Choose one small complete MVP. Name its callers, tests, fixtures, configuration
-and exports. Use graph context and impact before source symbol changes.
-Confirm stale, empty or unknown graph results against the actual source.
+## Live tests in FontLab (owner instruction, 2026-11-10)
 
-Run the exact repository checks. Keep the unchanged 80% coverage gate for each
-complete changed production module where the milestone gate applies.
-Keep the separate Scripts coverage pass. Run all tests with
-`--cov=Scripts --cov-branch` after the full no-selector recipe and retain the
-80% combined gate for each Scripts module. Keep actual App registration,
-persistence, menu and rollback tests.
-Documentation checks cover headers, fences, links, privacy and the exact diff.
-Keep ordinary installed hooks active. Do not bypass a failed gate.
-Obtain independent specification and quality review before a milestone commit.
-Stage only the approved paths after checking their preimage hashes.
-Run graph change analysis before committing.
+- Test, verify and edit in the font that is open in FontLab 9, also when the owner might be working on it. If no font is open, open a VFJ from `~/Desktop` first (File > Open, or `fontlab.flPackage(path)` and `flWorkspace.instance().addPackage`). Those files are for agents. Add what the test needs and save when that helps.
+- One native run at a time. The workspace has a shared lock for this.
+- Do not quit or restart FontLab. Do not close fonts from Python: that has crashed the host.
+- Never touch FontLab preferences, Output folders or global update queues.
+- Do not open modal dialogs from remote scripts. A client timeout does not stop code in FontLab: give long work its own deadline.
+- FontLab 9.2.9835 never frees the strings and `fl*` objects that its getters return to Python (fontlab/fl#8772). In a loop over a whole font read names, Unicode values and layers from `package.fgPackage` and `fgGlyph.layers`. Exception: FontGate cuts the location off a layer name (`Brace:wt=400` becomes `Brace`), so never use its layer names to find such layers: read those names from `flGlyph.layers`. Watch the memory of FontLab during live runs.
+- Never call a native constructor (`fgSymbol`, `fgGlyph`, `fgLayer`, `fgShape`, `fgContour`, `fl*`) with arguments that are not proven in the C++ source. A wrong call can crash FontLab and lose unsaved work.
+- Report FontLab, FontGate, pyfontgate and Proteus defects only as issues in github.com/fontlab/fl, with a small example and without private data. Do not open pull requests there and never commit to the local C++ sources.
 
-Issues 230/233 authorize the scoped reviewed recovery and documentation
-milestones, with passing checks before commits and pushes.
-Verify the actual remote branch SHA after a push. Refresh remote refs before
-integration. Reconcile concurrent work and consumers before primary-branch
-integration. Run the applicable combined-source and CI checks.
-Do not infer publication, installation or native acceptance from a branch push.
-Do not create release tags, dispatch release workflows or publish packages for
-this source-recovery milestone.
+Drawing, menus, toolbar, startup and Undo need a check in FontLab. Tests with a fake host do not prove them.
 
-Before obsolete branch or file removal, verify recovery and integration.
-Check fresh owner/worktree attachments and unique work. Preserve sealed evidence
-and protected tags. Do not force-push or rewrite history by implication.
-Keep PLAN future-facing and TODO flat with unchecked open tasks.
-Record only verified scope in CHANGELOG and current checks in WORK.
+## Changes and delivery
 
-Issue 123 remains paused. Issue 207 candidates require reconciliation with newer
-source. Keep source tests, complete archives, installed origins/RECORD, native
-workflows, canonical promotion, remote delivery and publication separate.
-Do not read or mutate owner fonts, preferences, Output or global update queues.
-Do not install or uninstall in the owner's FontLab user folder.
-Preserve private configuration and source boundaries. Native work requires a
-separate safe owned-fixture session under the workspace D30 checks and fences.
-The D31 zone/master lane remains reserved. D29 generation/publication gates apply.
-
-Qualified integration targets `main`.
-
-## Plugin architecture
-
-Specify the bundle name and manifest contract before changing them. App owns
-scaffolding, discovery, registration and lifecycle under `fontlabapp.plugins`.
-Plugmix owns the concrete `Extensions` bundles in `reporters`, `filters`,
-`tools`, `palettes` and `general`. Discover the actual Extensions root and test
-all five kinds, duplicate registration, unload/reload, callback failures and
-owned teardown.
-
-Verify the Reporters palette and View > Reporters, tools in the toolbar and
-Tools > Tool, and palettes in Window > Panels. App’s installer owns the minimal
-startup hook through Instamix and must preserve existing `initScript.py` contents
-and ownership. Plugmix’s `install.vfpy` installs the bundles and the Show
-Reporters action. Prove discovery, self-registration and startup preservation
-with owned fixtures before any owner installation. Require discovery and
-self-registration checks before replacing any reporter activation path. Retain
-genuine action scripts. Four additional action scripts are optional.
-
-Issue 211's nine native probes and four minor fixes remain follow-up work.
-Earlier native observations do not close those integrated checks.
-The compatibility package is deliberately retained; removing it requires a complete
-consumer/distribution/licence audit and qualified recovery. This additive
-recovery leaves compatibility consolidation open.
-
-## Issue 233 documentation build
-
-The locked site build uses fly-january 0.4.0 with remote theme assets and the
-FontLab menu and footer.
-Edit `src_docs/md` and `src_docs/mkdocs.yml`, then rebuild `docs/`.
-Use Python 3.13 and uv 0.13.7 in a separate environment. Install the packages
-in `src_docs/requirements.txt` with `--require-hashes`. Run `sh src_docs/build.sh` and
-`python -m unittest discover -s tests_docs -v` with that environment on PATH.
-Every main push builds exact source X, optionally makes a normal docs-only child
-Y, and independently verifies immutable lineage, source identity, source epoch
-and complete tracked/untracked generated parity. Check the published site
-after deployment.
-Source/generated review, actual Actions, owner installation and native acceptance
-remain separate. Do not change runtime dependencies, startup or recovery pins for
-a site build.
-
-## Integration rounds
-
-After each important round, independently verify the result, refresh the actual upstream main (or existing default branch), and reconcile concurrent team work in an isolated successor. Integrate qualified changes upstream through normal gates without force-pushing. Move only verified solved TODO items to cumulative CHANGELOG, update PLAN for remaining work, and continue the authorized backlog. Existing preservation rules, exclusions, pauses, native/install restrictions, private P/L holds and capability gates remain in force.
-
-## Agent workflow (Issue 250, 2026-11-10)
-
-- Plan with `superpowers:subagent-driven-development`: one fresh implementer per task, a separate read-only reviewer, then the controller runs the gates and commits.
-- Send bulk, well-specified work to Codex via the `codex-delegate` skill (`node ~/.agents/skills/codex-delegate/scripts/relay.mjs --brief BRIEF --cd WORKTREE`, in the background). Use `claude-delegate` or `cursor-delegate` for second opinions or independent lanes. Delegates never commit, push or tag.
-- Work in a fresh worktree of `origin/main` on the workspace data volume; never pull, switch or reset the owner checkout. Merge `origin/main` again before pushing, keep both sides' CHANGELOG/PLAN/TODO entries, rerun the full suite, lint and graph change analysis, push through the pre-push hook where one is installed (never force), verify the remote SHA and the CI run where a workflow is configured. Held private Pages operations (workspace D41) stay held.
-- Release: tag the next semver above the latest tag and publish a GitHub release. Install released, gated packages into `~/Library/Application Support/FontLab/FontLab 9/` and test live in FontLab 9. This owner route (Issue 250) supersedes, for released packages only, every older line in this guide that forbids installing into the FontLab user folder or its site-packages, owner-managed editable installs, or starting FontLab for a live test (the owner's canonical editable checkouts themselves stay owner-managed): record the previous installed distribution first so it can be restored, and never touch FontLab preferences (owner fonts and documents: see Live font testing above); native work goes through the workspace `verification/issue-104/fl-native.sh` gate.
-- Documents: CHANGELOG holds verified completed work; TODO only open or to-verify items; PLAN the major remaining changes; WORK.md the current round only (older WORK bytes are archived on the owner's workspace data volume, not public).
-- Native defects: issues at github.com/fontlab/fl; fixes as pull requests to fontlab/Proteus, fontlab/FontGate or fontlab/pyfontgate. Never commit to the local C++ snapshot.
-- Older "work directly" or "no delegation" lines in this guide are superseded by this section (Issue 250).
+- Read [PLAN.md](PLAN.md) and [TODO.md](TODO.md) first. Make the smallest complete change. Find all callers, tests, fixtures, exports and documentation that it affects. Use graph impact before you edit a symbol, and check stale, empty or unknown graph results against the source.
+- Work in an isolated clone or worktree of a fresh `origin/main`. Never pull, switch, reset or clean the owner's checkout. Preserve the owner's branches, index, edits, tags, archives, sealed records and private data. Do not edit sibling repositories, private source collections or `fontlab-user-folder`.
+- One writer per worktree. A different person or agent reviews, read-only. Delegation is allowed (`superpowers:subagent-driven-development`, `codex-delegate`, `claude-delegate`, `cursor-delegate`). Delegates never commit, push or tag.
+- Do not change branches, the index, commits or tags, and do not publish, without a current request. For reads use `GIT_OPTIONAL_LOCKS=0 git --no-optional-locks`.
+- Before you commit: run the checks above, get an independent review, and run graph change analysis. Stage only the reviewed files. Keep 80 % coverage for each production module that you change. Never weaken a test, a skip or a coverage limit to get a pass.
+- Before you push: fetch and merge `origin/main`, keep the valid work of both sides, and run the checks again on the result. Never discard upstream commits, never force-push and never rewrite history.
+- Keep the installed pre-push hook active. Never use `--no-verify` or an API ref update to get around it. It needs a clean tree and does not run `tests_docs`. After the push verify the remote SHA and the CI runs of that commit.
+- Release with `./publish.sh`: it tags, makes the GitHub release and publishes to PyPI. A tag alone makes the Pack workflow fail, because Pack waits for that release. Check the ZIP, wheel and sdist of the release, and PyPI. Release App first when the plugins need a newer App.
+- Install only released packages into the FontLab user folder, and record the installed version first so that it can be restored. The owner manages editable installs.
+- Remove a branch or file only after you prove that its work is in `main`, that it can be restored, and that no worktree uses it. Deleting an archive needs the owner's confirmation.
+- CHANGELOG has verified, finished work. TODO is a flat list of open items. PLAN has the larger remaining work. After a change is in `main`, move the finished items to CHANGELOG and go on with the next TODO item. Record only what you checked: offline tests, stubs, standalone Qt and wheel builds do not prove behaviour in FontLab, an installation or a release.
+- `install.vfpy` comes from Instamix and is the same file in every repository that has it. Keep it byte-identical.
+- Do not run a formatter over the repository. Some files are generated or pinned by their hash.
+- Put temporary files outside the repository. Never publish credentials, private configuration or machine paths. Keep all licence texts and credits.
+- Issue 123 stays paused. The FontLab scripts and the zone and master work reserved by decision D31 stay reserved.

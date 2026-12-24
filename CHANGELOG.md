@@ -2,6 +2,21 @@
 this_file: CHANGELOG.md
 ---
 
+## 1.1.27 — 2026-12-24
+
+- Documentation only. The release steps say that `./publish.sh` makes the
+  GitHub release that the Pack workflow waits for.
+- Shorter README, TODO, PLAN and AGENTS. Changelog entries stand under the
+  release that shipped them.
+- Checked 1.1.25: main and tag workflows passed, the GitHub release has the
+  Extensions ZIP, wheel and sdist, and PyPI has the package. The root lock
+  uses App 1.2.44 (`3d38def`).
+
+## 1.1.26 — 2026-12-23
+
+- Rebuilt the documentation site. The plugins and the package did not change.
+- This tag has no GitHub release and no Extensions ZIP. Use 1.1.25.
+
 ## 1.1.25 — 2026-12-23
 
 ### 2026-12-23 — Plugmix cleanup
@@ -10,7 +25,7 @@ Clarified bundle descriptions and installation, retired the duplicate startup sn
 
 - `install.vfpy` now updates Instamix to 1.0.21 or later, which never deletes the user's own links or folders.
 
-### Unreleased — Issue 260
+### Layers and locations shown in text (issue 260)
 
 Reporters and palettes follow the layer displayed for each glyph in text.
 Named master overrides use that master's metrics. Tool and General edits,
@@ -47,7 +62,7 @@ Instamix 1.0.8 is published from main `9391218`, with managed legacy-conflict re
 
 The exact no-selector Plugmix runner against genuine tagged App 1.2.31 now passes 459 tests and the unchanged coverage checks in 5.69 seconds (`exact-final-released-app.log`). This qualifies source compatibility; Plugmix fresh-main integration, normal hooks, release/artifact delivery, installation and native/Windows migration remain open.
 
-## Unreleased
+## 1.1.24 — 2026-12-14
 
 - Use fly-january 0.4.0 or later (remote theme assets) for the documentation site.
 - The documentation theme now requires fly-january 0.3.0 or later.
@@ -56,10 +71,16 @@ The exact no-selector Plugmix runner against genuine tagged App 1.2.31 now passe
 - Issue 271: the installer landed on main at `9840616`. Pack `44411155561` and Documentation `44411155586` passed. The v1.1.23 source archive carries the tagged installer, and the wheel’s 51 Python modules match the tag.
 - Issue 233: verified both documentation triggers on main. The test-only change `cb6240a` passed run `44080767097`. Run `44411155586` qualified the generated docs-only child `331d142` of `9840616`.
 - Site now uses the fly-january 0.2.1 theme (chrome: fontlab).
+
+## 1.1.20 — 2026-11-17
+
 - `install.vfpy` is now the stub from fontlab-python-instamix 1.0.15. It replaces an
   installed instamix older than 1.0.13 and puts the old copy back if the upgrade
   fails; linked checkouts and local builds are kept. A download that fails for
   lack of root certificates (FontLab 9 for macOS) is retried with the system curl.
+
+## 1.1.18 — 2026-11-17
+
 - `install.vfpy` is now the short fontlab-instamix stub. It installs
   fontlab-instamix from PyPI when it is missing, then installs this checkout from
   its `[tool.fontlab-install]` table. The large legacy installer is gone.
@@ -425,7 +446,7 @@ installation, canonical migration or remote-delivery result is claimed.
 - AGENTS.md describes the delegation, integration and release workflow.
 - WORK.md reset to the current round; the earlier bytes are archived on the owner's workspace data volume, not public.
 
-## Unreleased
+## 1.1.4 — 2026-11-04
 
 - Refuse Step and Repeat on a displayed non-master layer and when the contour
   count changes before Undo. Honor owned panel close refusal and retry without

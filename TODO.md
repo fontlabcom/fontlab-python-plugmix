@@ -2,23 +2,19 @@
 this_file: TODO.md
 ---
 
-- [ ] Reproduce reporter, filter and palette defects in App callbacks. Test each fix through Fly and the affected bundles.
-- [ ] Confirm independent installer review and normal hook results for the shipped lowercase pack and generated installer revisions.
-- [ ] Check installed App (1.2.44 or later), Fly (1.3.0 or later) and provider versions, import paths, RECORD files and installer results.
-- [ ] Confirm with the App owner whether the exact 1.2.31 release is still required on PyPI. If required, verify its publisher configuration and published files.
-- [ ] Refresh the root lock for the App 1.2.44 requirement and verify resolution.
-- [ ] On macOS and Windows, install App first. Check migration to all 50 lowercase bundles, owner file protection, restart persistence with the owner and uninstall.
-- [ ] Run all 17 native checks with the installed packages. Test both themes, whole-font history, saved files after reopening and typing latency. Test the compatibility package separately.
-- [ ] Check startup hook installation and removal, discovery, Reporters palette and View menu sync, toolbar and Tools menu entries, and panel opening and closing.
-- [ ] Check Show Reporters, drawing in every reporter mode, callback failures and teardown in FontLab.
-- [ ] In FontLab, verify named master overrides, interpolation locations, displayed metrics and refusal of edits on read-only glyphs.
-- [ ] Have the owner run Step and Repeat in a Glyph window and check active glyph selection, copies and Undo.
-- [ ] Test Round Outline to Grid, Move Outlines, Scale Outlines and Slant Outlines dialogs. Check current-master scope, unsafe outlines, a single history row, Undo/Redo and saved outlines after reopening.
-- [ ] Test Measurement Ruler drags, Shift, Escape, secondary release, glyph switches and teardown.
-- [ ] Check Node Probe labels on local and component nodes and its 12-pixel radius at several zoom levels.
-- [ ] Test Contour Picker selection and Shift toggling on open, cubic and quadratic contours. Check that components stay unchanged.
-- [ ] Run the nine Issue 211 native probes and verify the four fixes together.
-- [ ] Before retiring the compatibility package or shim, check external users or allow a deprecation period. Verify replacements, recovery, attribution and attached owner work.
-- [ ] Run the full suite and coverage checks in CI with the public App, Pens and Fly sources.
-- [ ] Verify 1.1.25 main and tag CI, the Extensions ZIP, wheel and sdist from the GitHub release, and PyPI publication.
-- [ ] Run the locked docs suite on main and compare generated pages with the build output. Check the [published site](https://code.fontlab.com/fontlab-python-plugmix/).
+- [ ] Publish the next version with `./publish.sh`. Check the ZIP, wheel and sdist of the GitHub release, and PyPI. Tag 1.1.26 has no release.
+- [ ] Install App, then Plugmix, in a clean FontLab on macOS and Windows. Check versions, import paths and RECORD files, the change from old bundle names to the 50 lowercase ones, your own files, a restart and the uninstall.
+- [ ] Check the startup hook: installation, removal and unchanged other content of `initScript.py`.
+- [ ] Check discovery and registration in FontLab: Reporters palette and View > Reporters in step, toolbar, Tools > Tool, and opening and closing palettes from Window > Panels.
+- [ ] Check Show Reporters and every reporter in FontLab, in all drawing modes and both themes. Include callback errors, teardown and the delay while typing.
+- [ ] Repair the reporter, filter and palette faults that these checks find in App, and test each repair through Fly and the affected bundles.
+- [ ] Glyphs in text: check named master layers, interpolation locations, metrics and the refusal to edit read-only glyphs.
+- [ ] Step and Repeat in a Glyph window: check the active glyph, the copies and Undo.
+- [ ] Round Outline to Grid, Move Outlines, Scale Outlines, Slant Outlines and Delete Small Paths: check the dialogs, the scope of the current master, unsafe outlines, one Undo step, Redo and the reopened font.
+- [ ] Measurement Ruler: check dragging, Shift, Escape, the other mouse button, a change of glyph and teardown.
+- [ ] Node Probe: check labels of own and component nodes and the 12 pixel radius at several zoom levels.
+- [ ] Contour Picker: check selection and Shift on open, cubic and quadratic contours. Components must stay unchanged.
+- [ ] Run the nine native checks of issue 211 and check its four small repairs together.
+- [ ] Test the compatibility package in FontLab in a session of its own, including shortcuts and cursor mapping.
+- [ ] Before the compatibility package or the `fontlabapp.plugmix` shim goes away: look for outside users or allow a transition period, and check replacements, recovery, credits and unfinished work of the owner.
+- [ ] Run the full suite and the coverage check in CI with the public App, Pens and Fly sources.
