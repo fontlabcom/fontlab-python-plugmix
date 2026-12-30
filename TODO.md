@@ -2,7 +2,7 @@
 this_file: TODO.md
 ---
 
-- [ ] Publish the next version with `./publish.sh`. Check the ZIP, wheel and sdist of the GitHub release, and PyPI. Tag 1.1.26 has no release.
+- [ ] Publish the next version with `./publish.py`. Check the ZIP, wheel and sdist of the GitHub release, and PyPI. Tag 1.1.26 has no release.
 - [ ] Install App, then Plugmix, in a clean FontLab on macOS and Windows. Check versions, import paths and RECORD files, the change from old bundle names to the 50 lowercase ones, your own files, a restart and the uninstall.
 - [ ] Check the startup hook: installation, removal and unchanged other content of `initScript.py`.
 - [ ] Check discovery and registration in FontLab: Reporters palette and View > Reporters in step, toolbar, Tools > Tool, and opening and closing palettes from Window > Panels.

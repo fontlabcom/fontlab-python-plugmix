@@ -6,7 +6,7 @@ App owns discovery, registration, callbacks and teardown. Plugmix owns the 50 bu
 
 ## 1. Release and clean installation
 
-Publish with `./publish.sh` and install the released App and Plugmix in a clean FontLab on macOS and Windows. A complete installation shows 39 reporters, five filters, four tools, one palette and one general command in Plugmix Demo. Preserve changed or unknown bundles when old names are replaced.
+Publish with `./publish.py` and install the released App and Plugmix in a clean FontLab on macOS and Windows. A complete installation shows 39 reporters, five filters, four tools, one palette and one general command in Plugmix Demo. Preserve changed or unknown bundles when old names are replaced.
 
 ## 2. Plugins in FontLab
 

@@ -164,16 +164,17 @@ first argument.
 
 ## Release
 
-Run `./publish.sh`. It builds, tags and pushes the next version, then starts
-`.github/workflows/release.yml`, which makes the GitHub release and uploads the
-wheel and sdist to PyPI through trusted publishing.
+Run `./release.py` from the branch you intend to release. It commits pending changes,
+untracked files included, tags the next version, builds it and pushes the branch and the
+tag. Every pushed `vX.Y.Z` tag starts `.github/workflows/release.yml`, which builds from
+the tag, attaches the files to the GitHub release and uploads the wheel and the source
+archive to PyPI through Trusted Publishing. `./publish.py` does the same, then waits for
+the workflow and checks PyPI; it needs an authenticated GitHub CLI.
 
 The Pack workflow starts on the tag. It builds the Extensions ZIP and waits up to
-10 minutes for the GitHub release, then attaches the ZIP. A tag without
-`./publish.sh` has no release, so Pack fails. Tag 1.1.26 is such a case. To
-repair it, run `./publish.sh` on the clean tagged commit, or start
-`release.yml` for the tag, and then run the failed Pack job again. Check the
-three files with `gh release view <tag> --json assets`.
+10 minutes for the GitHub release, then attaches the ZIP. If the
+release is late, Pack fails; run the failed job again. Check the three files with
+`gh release view <tag> --json assets`.
 
 ## Documentation site
 
